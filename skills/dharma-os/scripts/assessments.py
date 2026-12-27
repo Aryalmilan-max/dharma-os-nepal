@@ -96,6 +96,9 @@ def validate(plan, today=None):
         if state in ('MET', 'NOT_APPLICABLE'):
             if not text(item.get('reviewer')) or not valid_date(item.get('reviewed_on'), today):
                 errors.append(p + ': reviewer role and valid review date required')
+            elif any(isinstance(e, dict) and valid_date(e.get('checked_on'), today)
+                     and e['checked_on'] > item['reviewed_on'] for e in evidence):
+                errors.append(p + ': review date precedes an evidence check. Review the latest evidence first.')
         if state == 'MET' and not text(item.get('acceptance_evidence')):
             errors.append(p + ': MET needs an actual acceptance evidence reference')
         if state == 'NOT_ASSESSED':

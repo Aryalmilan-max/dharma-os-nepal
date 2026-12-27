@@ -40,6 +40,10 @@
       if(['GAP','PARTIAL','MET'].includes(m.assessment)&&!es.length) errors.push(p+': observed assessment needs evidence; otherwise retain NOT_ASSESSED');
       if(m.assessment!=='NOT_ASSESSED'&&!nonempty(m.rationale)) errors.push(p+': assessment rationale required');
       if(['MET','NOT_APPLICABLE'].includes(m.assessment)&&(!nonempty(m.reviewer)||!dateOK(m.reviewed_on,today))) errors.push(p+': reviewer role and valid review date required');
+      if (['MET', 'NOT_APPLICABLE'].includes(m.assessment) && dateOK(m.reviewed_on, today)
+          && es.some(e => dateOK(e?.checked_on, today) && e.checked_on > m.reviewed_on)) {
+        errors.push(p + ': review date precedes an evidence check. Review the latest evidence first.');
+      }
       if(m.assessment==='MET'&&!nonempty(m.acceptance_evidence)) errors.push(p+': MET needs an actual acceptance evidence reference');
       if(m.assessment==='NOT_ASSESSED')warnings.push(p+': unknown; investigate before making a purchase/readiness claim');
       if(['GAP','PARTIAL'].includes(m.assessment)){

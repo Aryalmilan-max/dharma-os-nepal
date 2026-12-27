@@ -3,3 +3,10 @@
 
 .claim-evidence{min-width:0;margin:0 0 1rem;padding:1rem;border:1px solid var(--line);border-radius:var(--radius)}
 .claim-evidence legend{padding:0 .35rem;font-weight:600}
+.example-link {display:inline-block;margin:12px 8px}
+button:disabled {opacity:.55;cursor:not-allowed}
+.form-grid > *, fieldset, select {min-width:0;max-width:100%}
+.claims li, #review, #claim-status, #finding-errors {overflow-wrap:anywhere}
+#claim-status:not(:empty), #workspace-message:not(:empty), #assessment-message:not(:empty) {
+  padding:12px;background:var(--light);border-left:3px solid var(--green);
+}

@@ -53,3 +53,27 @@ assert.deepEqual(core.claimDependents(editedClaims, 0), ['C3']);
 assert.deepEqual(core.claimDependents(editedClaims, 2), []);
 assert.deepEqual(core.upsertClaim(editedClaims, {id:'C2'}, null).map(claim=>claim.id), ['C1','C3','C4','C2']);
 console.log('Browser core: valid studies, authoring, malformed input, geography, source safety, dates, circular basis and catalog consistency passed.');
+assert.ok(core.markdown(study, data).includes(study.geography.code_source_url));
+for (const field of ['basis', 'evidence']) {
+  const claim = {id:'H', kind:'hypothesis', text:'Test', [field]:null};
+  assert.equal(core.validate({...draft, claims:[claim]}, data, date).structurally_valid, false);
+}
+async function testBackup() {
+  let loaded;
+  const input = {isConnected:true};
+  const cancel = core.readBackup(input, data => { loaded = data; }, assert.fail);
+  const backup = JSON.stringify({...draft, question:'x'.repeat(2_100_000)});
+  global.confirm = () => true;
+  input.files = [{size:backup.length, text:async () => backup}];
+  await input.onchange();
+  assert.equal(loaded.question.length, 2_100_000);
+  let finish;
+  input.files = [{size:5, text:() => new Promise(resolve => {finish = resolve;})}];
+  const slow = input.onchange();
+  cancel();
+  finish('false');
+  await slow;
+  assert.equal(loaded.question.length, 2_100_000);
+  delete global.confirm;
+}
+testBackup().catch(error => { console.error(error); process.exitCode = 1; });

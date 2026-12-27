@@ -20,6 +20,15 @@ class AssessmentReviewTests(unittest.TestCase):
         self.plan = json.loads((REPO / 'examples/assessment-review/synthetic-shop.json').read_text())
         self.gap = next(m for m in self.plan['requirements'] if m['id'] == 'backup')
 
+    def test_review_must_include_the_latest_check(self):
+        self.gap['evidence'].insert(0, dict(self.gap['evidence'][0], checked_on='2026-10-01'))
+        for state in ('MET', 'NOT_APPLICABLE'):
+            self.gap.update(assessment=state, reviewer='Teacher', reviewed_on='2026-10-15',
+                            acceptance_evidence='Retest record')
+            self.assertFalse(a.validate(self.plan, TODAY)['valid'])
+            self.gap['reviewed_on'] = TODAY.isoformat()
+            self.assertTrue(a.validate(self.plan, TODAY)['valid'])
+
     def test_unknowns_remain_in_report_and_cannot_become_readiness_score(self):
         s = a.summary(self.plan, TODAY)
         self.assertEqual(s['counts']['GAP'], 1)

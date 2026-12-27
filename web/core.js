@@ -2,7 +2,8 @@
 (function (root) {
   'use strict';
   function safeURL(value) {
-    try { const u = new URL(value); return ['https:', 'http:'].includes(u.protocol) && !!u.hostname && !u.username; } catch { return false; }
+    if (typeof value !== 'string') return false;
+    try { const u = new URL(value); return ['https:', 'http:'].includes(u.protocol) && !!u.hostname && !u.username && !u.password; } catch { return false; }
   }
   function validDate(s) {
     if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
@@ -31,11 +32,11 @@
       if (!c || typeof c !== 'object' || Array.isArray(c)) { errors.push(p + ': object required'); return; }
       if (typeof c.text !== 'string' || !c.text.trim()) errors.push(p + ': claim text required');
       if (!['fact','inference','hypothesis','recommendation'].includes(c.kind)) errors.push(p + ': unsupported claim kind');
-      let es = c.evidence || [];
+      let es = 'evidence' in c ? c.evidence : [];
       if (!Array.isArray(es)) { errors.push(p + ': evidence must be a list'); es=[]; }
       if (c.kind === 'fact' && !es.some(e => e && e.relation === 'supports')) errors.push(p + ': fact needs supporting evidence');
       if (['inference','recommendation'].includes(c.kind) && (!Array.isArray(c.basis) || !c.basis.length)) errors.push(p + ': basis claim IDs required');
-      if (c.basis && (!Array.isArray(c.basis) || c.basis.some(b => !ids.includes(b) || b === c.id))) errors.push(p + ': invalid basis');
+      if ('basis' in c && (!Array.isArray(c.basis) || c.basis.some(b => !ids.includes(b) || b === c.id))) errors.push(p + ': invalid basis');
       if (!c.limitations) warnings.push(p + ': explain uncertainty/limitations');
       if (c.kind === 'hypothesis') warnings.push(p + ': untested hypothesis');
       es.forEach((e,j) => {
@@ -79,6 +80,9 @@
   }
   function markdown(study,data) {
     const lines=['# '+study.title,'','Question: '+study.question,'','Status: '+study.status+' · Period: '+study.reference_period,'Geography: '+study.geography.name,'','**Research artifact — human source and method review required.**',''];
+    if (study.geography.code_source_url) {
+      lines.push('Geographic source: ' + study.geography.code_source_url, '');
+    }
     for(const c of study.claims) {
       lines.push('## '+c.id+' · '+c.kind,'',c.text,'');
       if(c.basis?.length) lines.push('Basis: '+c.basis.join(', '),'');
@@ -105,6 +109,25 @@
     return claims.filter((claim, position) => position !== index && Array.isArray(claim.basis) && claim.basis.includes(id))
       .map(claim => claim.id);
   }
-  const api={safeURL,validDate,validate,createStudy,markdown,nextClaimId,upsertClaim,claimDependents};
+  // Large backups require explicit confirmation before allocating memory.
+  function readBackup(input, onLoad, onError) {
+    let version = 0;
+    input.onchange = async () => {
+      const file = input.files[0];
+      if (!file) return;
+      input.value = '';
+      const request = ++version;
+      const current = () => input.isConnected && request === version;
+      if (file.size > 2_000_000 && !confirm('This backup exceeds 2 MB. Opening it may take a while. Continue?')) return;
+      try {
+        const text = await file.text();
+        if (current()) onLoad(JSON.parse(text));
+      } catch (error) {
+        if (current()) onError(error.message);
+      }
+    };
+    return () => { version++; };
+  }
+  const api={readBackup,safeURL,validDate,validate,createStudy,markdown,nextClaimId,upsertClaim,claimDependents};
   if(typeof module !== 'undefined' && module.exports) module.exports=api; else root.DharmaCore=api;
 })(typeof window === 'undefined' ? globalThis : window);
