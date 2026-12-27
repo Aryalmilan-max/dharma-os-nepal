@@ -47,10 +47,40 @@ function methods() {
 }
 function reviewHTML(check) {return `<p class="${check.errors.length?'bad':'good'}">${check.errors.length?'Fix '+check.errors.length+' structural issues':'No structural errors detected'} · ${check.evidence_links} evidence links</p><p class="mini">Human review is always required. This result does not certify truth or research quality.</p>`+list([...check.errors.map(e=>'ERROR: '+e),...check.warnings.map(e=>'REVIEW: '+e)]);}
 function workspace() {
-  view.innerHTML=heading('Build a study you can review','Choose a protocol, add source-backed claims, inspect gaps, and export your work. Nothing is sent to a server. Nepali interface labels do not translate source material.')+`<section class="panel"><h3>1. Choose a starting point</h3><form id="new-study"><div class="form-grid"><label>Protocol<select id="template">${D.templates.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join('')}</select></label><label>Locality<input id="locality" value="Nepal" required maxlength="200"></label><label class="full">Research question<textarea id="question" required maxlength="2000" placeholder="One answerable question, a defined population and a period"></textarea></label></div><div class="actions"><button class="primary" type="submit">Create research plan</button><button id="load" type="button">Load saved draft</button><label class="file-label">Import JSON<input id="import" type="file" accept="application/json,.json"></label></div></form><p class="mini">Creating a new plan replaces the on-screen draft. Saved browser drafts change only when you click Save. Keep private or identifiable participant information out of shareable artifacts.</p><p id="workspace-message" role="status"></p></section><div id="draft"></div>`;
+  view.innerHTML=heading('Build a study you can review','Choose a protocol, add source-backed claims, inspect gaps, and export your work. Nothing is sent to a server. Nepali interface labels do not translate source material.')+`<section class="panel"><h3>1. Choose a starting point</h3><form id="new-study"><div class="form-grid"><label>Protocol<select id="template">${D.templates.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join('')}</select></label><label>Locality<input id="locality" value="Nepal" required maxlength="200"></label><label class="full">Research question<textarea id="question" required maxlength="2000" placeholder="One answerable question, a defined population and a period"></textarea></label></div><div class="actions"><button class="primary" type="submit">Create research plan</button><button id="load" type="button">Load saved draft</button><button id="forget" type="button">Forget saved draft</button><label class="file-label">Import JSON<input id="import" type="file" accept="application/json,.json"></label></div></form><p class="mini">Creating a plan or importing a study replaces the open draft. Save and Forget affect the saved browser copy. Keep private or identifiable participant information out of shareable artifacts.</p><p id="workspace-message" role="status"></p></section><div id="draft"></div>`;
   document.getElementById('new-study').onsubmit=e=>{e.preventDefault();const t=D.templates.find(t=>t.id===document.getElementById('template').value);draft=C.createStudy(t,document.getElementById('question').value.trim(),document.getElementById('locality').value.trim());renderDraft();};
   document.getElementById('load').onclick=()=>{try{const raw=localStorage.getItem(storeKey);if(!raw)throw Error('No saved draft in this browser.');const s=JSON.parse(raw),check=C.validate(s,D);if(check.errors.length)throw Error('Saved draft is invalid: '+check.errors.join('; '));draft=s;renderDraft();message('Saved draft loaded.');}catch(e){message(e.message);}};
-  document.getElementById('import').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>2_000_000)throw Error('Import limit is 2 MB.');const candidate=JSON.parse(await file.text()),check=C.validate(candidate,D);if(check.errors.length)throw Error('Import rejected: '+check.errors.join('; '));draft=candidate;renderDraft();message('Imported locally. Review all claims before use.');}catch(e){message(e.message);}};
+  document.getElementById('forget').onclick=()=>{
+    try {
+      localStorage.removeItem(storeKey);
+      message('Saved browser draft removed. The open draft and downloaded files are still available.');
+    } catch(e) {
+      message(e.message);
+    }
+  };
+  const importInput = document.getElementById('import');
+  let importVersion = 0;
+  importInput.onchange = async () => {
+    const file = importInput.files[0];
+    if (!file) return;
+    const version = ++importVersion;
+    importInput.value = '';
+    const previousDraft = draft;
+    const isCurrent = () => importInput.isConnected && version === importVersion && draft === previousDraft;
+    try {
+      if (file.size > 2_000_000) throw Error('Import limit is 2 MB.');
+      const raw = await file.text();
+      if (!isCurrent()) return;
+      const candidate = JSON.parse(raw);
+      const check = C.validate(candidate, D);
+      if (check.errors.length) throw Error('Import rejected: ' + check.errors.join('; '));
+      draft = candidate;
+      renderDraft();
+      message('Imported locally. Review all claims before use.');
+    } catch(e) {
+      if (isCurrent()) message(e.message);
+    }
+  };
   renderDraft();
 }
 function message(t){document.getElementById('workspace-message').textContent=t;}

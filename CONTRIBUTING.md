@@ -16,6 +16,6 @@ For study/data changes, read the [study format and workbench guide](skills/dharm
 
 `scripts/build_library.py` maintains the selected NRB transcription and authored protocols/studies. Update its reviewed inputs rather than editing generated JSON/CSV/Markdown/catalog copies. Revisit the original source before changing a check date, record its checksum/locator, explain revisions, and regenerate. The builder makes no network requests and cannot refresh evidence by itself.
 
-For browser changes run `node --check web/app.js` and `node tests/browser_core.cjs` with Node.js 20+. Open `web/index.html` and exercise the changed user flow. Browser and Python checks should preserve the same important evidence states. Exported reports must retain material review warnings. CI regenerates the library and rejects committed/generated drift.
+For browser changes, use Node.js 20+ to run `node --check web/app.js` and the three browser-core suites listed in the [development guide](README.md#develop-and-contribute). Open `web/index.html` and exercise the changed user flow. Browser and Python checks should preserve the same important evidence states. Exported reports must retain material review warnings. CI regenerates the library and rejects committed/generated drift.
 
 Use the study contribution issue form for a scoped new case. A passed structural checker or AI-agent evaluation must not be presented as academic peer review, legal compliance, field validation or a verified customer outcome.

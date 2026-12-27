@@ -6,15 +6,20 @@
 [![License: MIT](https://img.shields.io/badge/original_code-MIT-167564)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-245C9B)](skills/dharma-os/scripts/nepal.py)
 
-**Turn a Nepal technology question into a study with traceable evidence.**
+**An open-source, offline research toolkit for Nepal’s technology sector.** Build reproducible studies, trace claims to public sources, and document ICT procurement and organizational assessments. The browser workbench and Python CLI run on bundled data without an account or API key.
 
-Explore the knowledge tree, inspect a worked study, create a research protocol, attach evidence and export a reviewable result. Built for students, technology businesses and independent researchers working on Nepal.
+[Download ZIP](https://github.com/Aryalmilan-max/dharma-os-nepal/archive/refs/heads/main.zip) · [Worked example](docs/studies/qr-growth.md) · [Contribute](CONTRIBUTING.md) · [Coverage and limitations](docs/coverage-and-limitations.md)
 
-**New in 0.4:** [101 portable skills](docs/task-skills.md) (100 focused tasks + the Dharma OS router) and [16,884 unique reference URLs](docs/reference-library.md): 117 Nepal references and 16,767 official international technical references. Search the [offline skills and sources library](web/library.html), choose a task and use its blank working record. International links are publisher-index discoveries, **not individually reviewed pages or Nepal findings**.
+नेपालको प्रविधि क्षेत्रबारे अध्ययन गर्न तयार गरिएको खुला टुलकिट। स्रोत, प्रमाण र निष्कर्ष एउटै अध्ययनमा अभिलेख राख्न सकिन्छ।
 
-**नेपालको प्रविधि व्यवसाय बुझ्न—तथ्याङ्क, बजार, जनशक्ति, इन्जिनियरिङ र स्थानीय प्रमाणलाई जोड्ने खुला अनुसन्धान ढाँचा।**
+| If you want to | Start here |
+| --- | --- |
+| Reproduce an analysis of digital payments in Nepal | [QR payment growth study](docs/studies/qr-growth.md) |
+| Plan a study and track evidence | [Offline research workbench guide](skills/dharma-os/references/nepal-tech-intelligence/workbench.md) |
+| Review school ICT readiness or procurement requirements | [School playbook](docs/packs/school/README.md) and [synthetic assessment report](examples/assessment-review/synthetic-shop-report.md) |
+| Reuse an agent skill or find a public source | [Task skills](docs/task-skills.md) and [reference library](docs/reference-library.md) |
 
-[Worked studies](docs/studies/qr-growth.md) · [Workbench guide](skills/dharma-os/references/nepal-tech-intelligence/workbench.md) · [Explore all 60 domains](skills/dharma-os/references/nepal-tech-intelligence/INDEX.md) · [Coverage limits](docs/coverage-and-limitations.md)
+The current tree includes 101 portable skills and 16,884 reference URLs. Of these, 117 are Nepal reference URLs and 16,767 come from international publisher indexes. The international collection is for source discovery and links were not individually reviewed.
 
 ## Start without the command line
 
@@ -25,7 +30,7 @@ Download this repository using GitHub's **Code → Download ZIP**, extract it, a
 - **Evidence:** inspect 50 selected payment observations and annotated source records; download CSV or a source citation.
 - **Worked studies:** follow four desk studies from facts through calculations, interpretation and limitations.
 - **Methods:** choose among 30 analytical methods with evidence requirements and common mistakes.
-- **My study:** choose a protocol, add claims and citations, check the evidence structure, save a local draft, and export JSON/Markdown.
+- **My study:** choose a protocol, add claims and citations, check the evidence structure, and export JSON or Markdown. Import a JSON backup, or save, load, and remove a draft in the current browser.
 - **Coverage:** see which branches have selected studies and which still contain only research requirements.
 - **Organizations:** build requirements for solo operators, micro/small businesses, growing organizations, large enterprises and major public institutions. Combine 12 organization types with critical-service and sensitive-data flags; export an assessment with evidence needs, deliverables and acceptance checks.
 - **Assessment review:** open a generated plan, record findings/evidence, assign owners and action dates, review acceptance, and export Markdown or printable HTML. Save/load a local draft or download JSON; use **Forget saved copy** to remove the browser's saved assessment.
@@ -37,7 +42,7 @@ If your browser restricts local scripts, see the [loopback-server fallback](skil
 ## Start with Python or an AI agent
 
 ```bash
-gh repo clone Aryalmilan-max/dharma-os-nepal
+git clone https://github.com/Aryalmilan-max/dharma-os-nepal.git
 cd dharma-os-nepal
 python3 skills/dharma-os/scripts/nepal.py find smartboard
 python3 skills/dharma-os/scripts/nepal.py brief --domain D39 --locality "Banganga Municipality"
@@ -190,9 +195,11 @@ See [source provenance](sources/provenance.json) and [third-party notices](THIRD
 python3 -m unittest discover -s tests -v
 node tests/browser_core.cjs
 node tests/assessment_core.cjs
+node tests/library_core.cjs
 python3 scripts/build_library.py
 python3 scripts/build_packs.py
 python3 scripts/build_assessment_example.py
+python3 scripts/build_skill_library.py
 ```
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md). Useful contributions include source corrections, verified local evidence, better methods and clearer coverage limits. A new source or topic must not silently become a claim of nationwide coverage.
