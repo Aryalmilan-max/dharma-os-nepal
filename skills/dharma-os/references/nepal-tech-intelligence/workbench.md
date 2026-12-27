@@ -31,7 +31,7 @@ python3 skills/dharma-os/scripts/research.py report study.json
 
 Other protocol IDs: `ict-market`, `tender-review`, `school-readiness`, `engineering-review`, `media-verification`. A protocol supplies question prompts, a work sequence and expected artifacts; the researcher still designs the study, collects evidence and justifies the analysis. No hypothetical survey results, prices, clients or budgets are inserted.
 
-Edit the JSON or use the browser to add claims. The CLI refuses to overwrite an existing study. Redirect a report or CSV only to an output file you intend to replace. The browser can export JSON/Markdown and print a worked study; it is not a word processor or institutional thesis-template generator.
+Edit the JSON or open **My study** to add or edit claims and attach multiple evidence sources. Claim IDs stay fixed while editing so other claims can keep using them as their basis. To remove a claim that other claims depend on, update their basis first. In **My study**, use **Import JSON** to reopen a saved file. **Forget saved draft** removes the stored browser copy while keeping the open draft and downloaded files available. The CLI refuses to overwrite an existing study. Redirect a report or CSV only to an output file you intend to replace. The browser can export JSON/Markdown and print a worked study; it is not a word processor or institutional thesis-template generator.
 
 ## Study format 1.0
 

@@ -22,6 +22,21 @@ class EvidenceWorkbenchTests(unittest.TestCase):
     def setUp(self):
         self.study = copy.deepcopy(r.library()['studies'][0])
 
+    def test_malformed_geographic_source(self):
+        for url in ('https://[bad', 'https://:secret@example.org'):
+            self.study['geography']['code_source_url'] = url
+            self.assertFalse(r.validate(self.study, today=TODAY)['structurally_valid'])
+
+    def test_geographic_source_survives_export(self):
+        url = 'https://example.org/local-boundary'
+        self.study['geography']['code_source_url'] = url
+        self.assertIn(url, r.report(self.study, TODAY))
+
+    def test_explicit_null_is_not_an_empty_list(self):
+        for field in ('basis', 'evidence'):
+            self.study['claims'] = [dict(id='H', kind='hypothesis', text='Question', **{field: None})]
+            self.assertFalse(r.validate(self.study, today=TODAY)['structurally_valid'])
+
     def test_real_studies_retain_sources_and_export(self):
         for study in r.library()['studies']:
             result = r.validate(study, today=TODAY)

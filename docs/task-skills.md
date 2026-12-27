@@ -1,6 +1,6 @@
 # Task skill catalog
 
-100 task skills plus the Dharma OS router. Each task folder includes a blank working record. Select only the skills needed for your work; copying all 101 into every agent adds unnecessary routing noise.
+Choose a task and open the blank CSV linked in its instructions. Each folder works on its own.
 
 | Family | Skill |
 | --- | --- |

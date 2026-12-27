@@ -16,9 +16,9 @@ Research prompts can overlap and are not empirical findings. Candidate source ma
 
 ## Task and reference library (0.4)
 
-The repository now includes 101 actual skill entrypoints: the existing Dharma OS router and 100 distinct authored task workflows, each with a blank working record. The separate discovery catalog contains 16,884 canonical URLs, including the 117 legacy Nepal URLs above and 16,767 official international technical references. Do not add the legacy source count to the discovery total. International references are not Nepal publications or measured findings; all remain marked as publisher-index discoveries, not individually reviewed pages.
+Each task includes a blank CSV. The source catalog contains 16,884 distinct links, including the 117 Nepal links counted above. The remaining 16,767 came from international publisher indexes. Their contents have not been individually reviewed.
 
-A bounded availability sample checked 33 URLs; all responded, without validating their content. An independent behavioral review covered three skills and corrected source-selection and intake-field defects. The release does not claim all 100 workflows were empirically tested with clients. See [reference provenance and count rules](reference-library.md) and [release validation](release-0.4.md).
+A bounded availability sample checked 33 URLs; all responded, without validating their content. An independent behavioral review covered three skills and corrected source-selection and intake-field defects. The review covered only those three tasks. See [reference provenance and count rules](reference-library.md) and [release validation](release-0.4.md).
 
 ## Wider research snapshot — not bundled data
 

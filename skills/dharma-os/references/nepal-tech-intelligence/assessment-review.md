@@ -11,7 +11,7 @@ Use this workflow when a user needs a practical assessment, remediation queue or
 5. Click **Save finding** before switching requirements or navigating away. This saves the session only. Use **Save locally** or **Download JSON** for persistence.
 6. Export Markdown or printable HTML. Open the HTML file in a browser and use its normal print/save-PDF flow if needed. The report retains evidence states, unknowns, action ownership, targets, acceptance references, review roles and unresolved warnings.
 
-The form edits the first evidence link and retains additional imported links. For multiple sources, add further evidence objects in the JSON file and import it. Existing assessment JSON exports from Organizations can be imported directly. Files larger than 2 MB and structurally invalid imports are rejected. No file is sent to a server.
+Use **Add evidence** for each additional record. Save or cancel the current finding before switching requirements or exporting. For MET and NOT_APPLICABLE, the review date must be on or after every evidence check. Existing assessment JSON exports from Organizations can be imported directly. The browser asks before opening backups larger than 2 MB. Invalid imports are rejected. No file is sent to a server.
 
 ## Evidence states
 

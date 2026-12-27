@@ -35,11 +35,15 @@
         for(const f of ['reference','locator','finding']) if(!nonempty(e[f])) errors.push(ep+': '+f+' required');
         if(!dateOK(e.checked_on,today)) errors.push(ep+': valid non-future AD checked_on required');
         else if((new Date(today)-new Date(e.checked_on))/86400000>90)warnings.push(ep+': evidence check older than 90 days; assess freshness for this use');
-        if(e.url){try{const u=new URL(e.url);if(!['http:','https:'].includes(u.protocol)||!u.hostname||u.username||u.password)throw Error();}catch{errors.push(ep+': only HTTP(S) source URLs without credentials are allowed');}}
+        if(e.url){try{if(typeof e.url !== 'string') throw Error();const u=new URL(e.url);if(!['http:','https:'].includes(u.protocol)||!u.hostname||u.username||u.password)throw Error();}catch{errors.push(ep+': only HTTP(S) source URLs without credentials are allowed');}}
       });
       if(['GAP','PARTIAL','MET'].includes(m.assessment)&&!es.length) errors.push(p+': observed assessment needs evidence; otherwise retain NOT_ASSESSED');
       if(m.assessment!=='NOT_ASSESSED'&&!nonempty(m.rationale)) errors.push(p+': assessment rationale required');
       if(['MET','NOT_APPLICABLE'].includes(m.assessment)&&(!nonempty(m.reviewer)||!dateOK(m.reviewed_on,today))) errors.push(p+': reviewer role and valid review date required');
+      if (['MET', 'NOT_APPLICABLE'].includes(m.assessment) && dateOK(m.reviewed_on, today)
+          && es.some(e => dateOK(e?.checked_on, today) && e.checked_on > m.reviewed_on)) {
+        errors.push(p + ': review date precedes an evidence check. Review the latest evidence first.');
+      }
       if(m.assessment==='MET'&&!nonempty(m.acceptance_evidence)) errors.push(p+': MET needs an actual acceptance evidence reference');
       if(m.assessment==='NOT_ASSESSED')warnings.push(p+': unknown; investigate before making a purchase/readiness claim');
       if(['GAP','PARTIAL'].includes(m.assessment)){

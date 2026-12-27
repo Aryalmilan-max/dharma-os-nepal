@@ -25,3 +25,13 @@ const printable=A.html(escaped,modules,today);assert.ok(!printable.includes('<sc
 assert.ok(printable.includes('NOT_ASSESSED: 7'));assert.ok(printable.includes('SYNTHETIC DEMONSTRATION'));
 for(const bad of [null,[],{}, {requirements:[null]}])assert.equal(A.validate(bad,modules,today).valid,false);
 console.log('Assessment core: unknowns, action order, observed evidence, acceptance/reviewer gates, malformed input and bounded report passed.');
+for (const state of ['MET', 'NOT_APPLICABLE']) {
+  const plan = structuredClone(met);
+  const backup = plan.requirements.find(item => item.id === 'backup');
+  backup.assessment = state;
+  backup.evidence.unshift({...backup.evidence[0], checked_on:'2026-10-01'});
+  backup.reviewed_on = '2026-10-15';
+  assert.equal(A.validate(plan, modules, today).valid, false);
+  backup.reviewed_on = today;
+  assert.equal(A.validate(plan, modules, today).valid, true);
+}

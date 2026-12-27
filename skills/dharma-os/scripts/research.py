@@ -30,8 +30,12 @@ def library():
 def safe_url(value):
     if not isinstance(value, str):
         return False
-    parsed = urlparse(value)
-    return parsed.scheme in ('https', 'http') and bool(parsed.hostname) and not parsed.username
+    try:
+        parsed = urlparse(value)
+        return (parsed.scheme in ('https', 'http') and bool(parsed.hostname)
+                and not parsed.username and not parsed.password)
+    except ValueError:
+        return False
 
 
 def search(query, kind='all', limit=30):
@@ -209,6 +213,8 @@ def report(study, as_of=None):
              f"Status: {study.get('status', 'UNKNOWN')} · Period: {study.get('reference_period', 'UNKNOWN')}",
              f"Geography: {study.get('geography', {}).get('name', 'UNKNOWN')}", '',
              '**Research artifact — human source and method review required.**', '', '## Claims and evidence', '']
+    if study.get('geography', {}).get('code_source_url'):
+        lines += ['Geographic source: ' + study['geography']['code_source_url'], '']
     registry = {s['id']: s for s in read('source-registry.json')}
     for c in study.get('claims', []):
         lines += [f"### {c['id']} · {c['kind']}", '', c['text'], '']
