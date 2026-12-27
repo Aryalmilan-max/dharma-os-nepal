@@ -1,10 +1,10 @@
-# Task skills and reference library · 0.4
+# Using the task and source library
 
-The repository packages **101 actual skills**: the Dharma OS router plus **100 focused task skills**. It also packages **16,884 distinct reference URLs**: **117 Nepal institutional/media references** and **16,767 international official technical references**. These are document/reference counts, not publisher counts or completed studies.
+Open `web/library.html` in your local copy. Search for a task, open its instructions and download the blank working record. Switch to **Reference URLs** to search by topic or publisher.
 
-## Choose the task, not every skill
+[Browse the task list](task-skills.md) · [Check coverage](coverage-and-limitations.md)
 
-Open [the offline library](../web/library.html), search a task and open its instructions and working record. The seven families are banks (12), tech shops (12), schools (12), research (16), ICT procurement (12), engineering delivery (20) and technology-business operations (16). Each task has its own trigger, inputs, steps, CSV fields and acceptance condition. [Browse the complete list](task-skills.md).
+## Use a task with an agent
 
 For Codex, copy only a needed `skills/np-…` folder into your agent's skills directory. Keep the whole folder, including `assets/working-record.csv`. Restart or refresh your agent's skill discovery if needed. The root Dharma OS skill remains available separately; the task folders do not require it. This release does not install or synchronize files to a ChatGPT account. For ChatGPT, attach the selected instructions and template to your conversation or project and ask it to follow them; this is manual use, not a native skill installation.
 

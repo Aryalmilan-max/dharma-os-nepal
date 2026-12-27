@@ -8,34 +8,34 @@ metadata:
 
 # Review bank audit remediation
 
-Complete this specific task for a technology organization or research project in Nepal. Agree the actual organization, locality, systems, reference period and decision owner before drawing conclusions. Scale the work to the case; do not impose enterprise infrastructure on a small shop.
+## Before you start
 
-## Inputs and task
+Original findings, agreed actions, responsible roles, target dates and closure tests
 
-Obtain: Original findings, agreed actions, responsible roles, target dates and closure tests. Start from available evidence and identify missing inputs explicitly; request only what materially blocks the decision. Use role identifiers and redacted extracts rather than unnecessary customer, student or account data.
+Confirm the location, systems, period and decision owner. Ask only for missing details that affect the decision. Redact personal data and use roles in place of names.
+
+## Working record
+
+Open the [blank CSV](assets/working-record.csv).
 
 1. Keep the original finding and authority separate from implementation claims.
 2. Trace action completion to independent closure evidence where required.
 3. Flag overdue or unsupported closure and retain residual risk decisions.
 
-Use [the blank working record](assets/working-record.csv) as a starting point. Adapt fields to the case while preserving source references and unknowns. Add an evidence register with source URL/file, exact page/row/test locator, observation date, period, geography and limitations. Preserve BS/AD calendar labels and original units when relevant; document conversions.
+For each finding, record the source, page or row, date, place and limits. Keep the original units and BS or AD dates alongside any conversions.
 
-## Deliverable and acceptance
+## How to check the result
 
-Return the completed working record plus a short decision note: scope, established findings, unknowns, next actions, responsible role, due date and verification method. Empty cells are not evidence. Mark absent evidence UNKNOWN and ambiguous interpretations REVIEW_REQUIRED. Separate observed facts, assumptions and recommendations. Never fill an example template with fabricated business facts.
+**Closed means the stated acceptance and review evidence exists, not merely that a ticket changed state.**
 
-Acceptance: **Closed means the stated acceptance and review evidence exists, not merely that a ticket changed state.**
+Mark missing evidence UNKNOWN and unclear interpretations REVIEW_REQUIRED. If the check is incomplete, explain what still needs testing. Return the CSV with a short note separating facts from assumptions. Give each next step an owner, due date and way to verify it.
 
-If acceptance cannot be demonstrated, deliver a provisional result and the specific missing evidence or test; do not label the task passed. Regulatory interpretations require current owning documents and applicable amendments. A policy date or technical manual alone does not establish current Nepal compliance. Seek an authorized domain reviewer where the decision requires one.
+## Sources
 
-## Reference starting points
+Start with the documents for this case. No source has been selected in advance.
 
-Select references that actually govern the case. Retrieve and inspect the relevant passage before citing a claim; these links are discovery aids, not prevalidated conclusions. Technical documents apply only if the corresponding product/version is actually used; they are not evidence of Nepal market demand. Search the official source again if a link moves.
+Read the relevant passage before citing it. Check product versions and current amendments. A manual cannot establish local demand or compliance in Nepal. Ask an authorized reviewer when needed.
 
-No external reference is preselected for this task. Start with the actual case documents and owning primary sources; do not substitute a vaguely related catalog entry for task evidence.
+## Permissions
 
-## Execution boundary
-
-This skill prepares and reviews the task artifact. Obtain explicit authorization before public posting, external messages, bid submission, pricing commitments or production changes. Use approved test environments for intrusive checks. Never put secrets or unredacted private records in a public repository. Preserve existing work and provide recovery steps for authorized changes.
-
-Original Dharma OS authored workflow · MIT · 0.4.0. This folder is self-contained; it does not require other Dharma OS skills, an API key or proprietary tools. Live research uses the tools available in the user's environment.
+Get approval before publishing, sending messages, submitting bids, committing prices or changing production. Use approved test environments for intrusive checks. Preserve existing work and document recovery steps. Keep secrets and private records out of public repositories.

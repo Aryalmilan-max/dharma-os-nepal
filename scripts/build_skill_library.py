@@ -21,7 +21,7 @@ def build():
         folder = ROOT / 'skills' / item['id']
         (folder / 'assets').mkdir(parents=True, exist_ok=True)
         selected = curated.get(item['id'], [])
-        references = '\n'.join(f"- [{s['label']}]({s['url']}) — {s['publisher']}; {s['verification_state']}." for s in selected) or 'No external reference is preselected for this task. Start with the actual case documents and owning primary sources; do not substitute a vaguely related catalog entry for task evidence.'
+        references = '\n'.join(f"- [{s['label']}]({s['url']}) — {s['publisher']}; {s['verification_state']}." for s in selected) or 'Start with the documents for this case. No source has been selected in advance.'
         steps = '\n'.join(f'{i}. {step}.' for i, step in enumerate(item['steps'], 1))
         text = f'''---
 name: {item['id']}
@@ -33,35 +33,35 @@ metadata:
 
 # {item['title']}
 
-Complete this specific task for a technology organization or research project in Nepal. Agree the actual organization, locality, systems, reference period and decision owner before drawing conclusions. Scale the work to the case; do not impose enterprise infrastructure on a small shop.
+## Before you start
 
-## Inputs and task
+{item['inputs']}
 
-Obtain: {item['inputs']}. Start from available evidence and identify missing inputs explicitly; request only what materially blocks the decision. Use role identifiers and redacted extracts rather than unnecessary customer, student or account data.
+Confirm the location, systems, period and decision owner. Ask only for missing details that affect the decision. Redact personal data and use roles in place of names.
+
+## Working record
+
+Open the [blank CSV](assets/working-record.csv).
 
 {steps}
 
-Use [the blank working record](assets/working-record.csv) as a starting point. Adapt fields to the case while preserving source references and unknowns. Add an evidence register with source URL/file, exact page/row/test locator, observation date, period, geography and limitations. Preserve BS/AD calendar labels and original units when relevant; document conversions.
+For each finding, record the source, page or row, date, place and limits. Keep the original units and BS or AD dates alongside any conversions.
 
-## Deliverable and acceptance
+## How to check the result
 
-Return the completed working record plus a short decision note: scope, established findings, unknowns, next actions, responsible role, due date and verification method. Empty cells are not evidence. Mark absent evidence UNKNOWN and ambiguous interpretations REVIEW_REQUIRED. Separate observed facts, assumptions and recommendations. Never fill an example template with fabricated business facts.
+**{item['acceptance']}**
 
-Acceptance: **{item['acceptance']}**
+Mark missing evidence UNKNOWN and unclear interpretations REVIEW_REQUIRED. If the check is incomplete, explain what still needs testing. Return the CSV with a short note separating facts from assumptions. Give each next step an owner, due date and way to verify it.
 
-If acceptance cannot be demonstrated, deliver a provisional result and the specific missing evidence or test; do not label the task passed. Regulatory interpretations require current owning documents and applicable amendments. A policy date or technical manual alone does not establish current Nepal compliance. Seek an authorized domain reviewer where the decision requires one.
-
-## Reference starting points
-
-Select references that actually govern the case. Retrieve and inspect the relevant passage before citing a claim; these links are discovery aids, not prevalidated conclusions. Technical documents apply only if the corresponding product/version is actually used; they are not evidence of Nepal market demand. Search the official source again if a link moves.
+## Sources
 
 {references}
 
-## Execution boundary
+Read the relevant passage before citing it. Check product versions and current amendments. A manual cannot establish local demand or compliance in Nepal. Ask an authorized reviewer when needed.
 
-This skill prepares and reviews the task artifact. Obtain explicit authorization before public posting, external messages, bid submission, pricing commitments or production changes. Use approved test environments for intrusive checks. Never put secrets or unredacted private records in a public repository. Preserve existing work and provide recovery steps for authorized changes.
+## Permissions
 
-Original Dharma OS authored workflow · MIT · {item['version']}. This folder is self-contained; it does not require other Dharma OS skills, an API key or proprietary tools. Live research uses the tools available in the user's environment.
+Get approval before publishing, sending messages, submitting bids, committing prices or changing production. Use approved test environments for intrusive checks. Preserve existing work and document recovery steps. Keep secrets and private records out of public repositories.
 '''
         (folder / 'SKILL.md').write_text(text, encoding='utf-8')
         stream = io.StringIO(); csv.writer(stream, lineterminator='\n').writerow(item['artifact_columns'])
@@ -75,7 +75,7 @@ Original Dharma OS authored workflow · MIT · {item['version']}. This folder is
     (ROOT / 'catalog/source-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     payload = dict(skills=catalog, sources=sources, summary={k:v for k,v in result.items() if k != 'skills'}, provenance=manifest)
     (ROOT / 'web/library-catalog.js').write_text('"use strict";\nwindow.DHARMA_LIBRARY = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n')
-    lines = ['# Task skill catalog', '', '100 task skills plus the Dharma OS router. Each task folder includes a blank working record. Select only the skills needed for your work; copying all 101 into every agent adds unnecessary routing noise.', '', '| Family | Skill |', '| --- | --- |']
+    lines = ['# Task skill catalog', '', 'Choose a task and open the blank CSV linked in its instructions. Each folder works on its own.', '', '| Family | Skill |', '| --- | --- |']
     for item in catalog:
         lines.append(f"| {item['family']} | [{item['title']}](../{item['path']}) |")
     (ROOT / 'docs/task-skills.md').write_text('\n'.join(lines) + '\n')

@@ -44,7 +44,7 @@
     });
     if (!result.total) container.append(element('p', 'No matches. Try fewer words or clear a filter.'));
   }
-  $('counts').textContent = `${data.summary.task_skills} focused task skills + 1 Dharma OS router. ${data.sources.length.toLocaleString()} distinct reference URLs. Each task has its own working record and acceptance check.`;
+  $('counts').textContent = 'Search for a task such as repair intake to find instructions and a blank CSV. Choose Reference URLs to look up a publication.';
   $('mode').addEventListener('change', reset);
   ['query', 'filter', 'topic', 'publisher'].forEach(id => $(id).addEventListener('input', () => { page = 0; render(); }));
   $('previous').addEventListener('click', () => { page -= 1; render(); });
