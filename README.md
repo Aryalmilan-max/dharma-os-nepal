@@ -10,7 +10,9 @@ Dharma OS Nepal is an offline toolkit for researching technology in Nepal. Use i
 
 विद्यालयमा स्मार्ट बोर्ड राख्ने योजना छ? कक्षाकोठामा बिजुली कति भरपर्दो छ, शिक्षकलाई तालिम कसले दिने र मर्मतको जिम्मा कसले लिने भन्ने कुरा टिपेर सुरु गर्नुहोस्।
 
-## Try the research desk
+## [Open the live research desk](https://aryalmilan-max.github.io/dharma-os-nepal/)
+
+[Download 0.6.0 for offline use](https://github.com/Aryalmilan-max/dharma-os-nepal/archive/refs/tags/v0.6.0.zip) · [First contributions](https://github.com/Aryalmilan-max/dharma-os-nepal/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
 
 Open `index.html` at the top of the extracted ZIP. Search for **विद्यालय**, add a task to your brief and choose **Print or save PDF**. You can also search your own text files. The desk keeps files and selections in this tab until you leave.
 
