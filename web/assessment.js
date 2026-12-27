@@ -17,13 +17,13 @@ function reviewAssessment(){
         ['MET', 'NOT_APPLICABLE'].includes(item.assessment)
         && item.evidence?.some(record => record.checked_on > item.reviewed_on));
       const titles = outdated.map(item => item.title).join(', ');
-      if (!confirm('Evidence was checked after review for ' + titles +
+      if (!window.dharmaConfirm('Evidence was checked after review for ' + titles +
           '. Open these findings as NOT_ASSESSED for a fresh review? The original file will be preserved.')) return;
       for (const item of outdated) item.assessment = 'NOT_ASSESSED';
       result = check(plan);
     }
     if (!result.valid) throw Error(result.errors.join(' '));
-    if (window.activeAssessment && !confirm('Replace the open assessment? Unsaved changes will be lost.')) return;
+    if (window.activeAssessment && !window.dharmaConfirm('Replace the open assessment? Unsaved changes will be lost.')) return;
     cancelImport();
     window.activeAssessment = plan;
     render();
@@ -51,7 +51,7 @@ function reviewAssessment(){
     form.append(hint);
   };
   document.getElementById('assessment-forget').onclick = () => {
-    if (!confirm('Delete the saved browser copy of this assessment?')) return;
+    if (!window.dharmaConfirm('Delete the saved browser copy of this assessment?')) return;
     try {
       localStorage.removeItem('dharma-assessment-v1');
       message('Saved browser copy removed.');

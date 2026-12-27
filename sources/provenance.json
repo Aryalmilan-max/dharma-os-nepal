@@ -717,9 +717,20 @@
       "publisher": "Butwal Today",
       "url": "https://butwaltoday.com/2026/06/28/digital-lumbini-concept/",
       "verification_date": "2026-11-11"
+    },
+    {
+      "id": "NP-BIZ-NRB-PAYMENTS-KARTIK2083",
+      "publisher": "Nepal Rastra Bank, Payment Systems Department",
+      "url": "https://www.nrb.org.np/contents/uploads/2026/12/Payment-Indicator-Katik.pdf",
+      "verification_date": "2026-12-27"
     }
   ],
   "workbench": {
+    "stock_update": {
+      "source_id": "NP-BIZ-NRB-PAYMENTS-KARTIK2083",
+      "rows": 8,
+      "checked_on": "2026-12-27"
+    },
     "source_id": "NP-BIZ-NRB-PAYMENTS-BHADRA2083",
     "downloaded_sha256": "0a3257c1b116ec42eb756600cc483b93afaa1951af54bb8d6372ff74e8cbbee1",
     "extraction": "Selected 10 series × 5 printed periods, manually transcribed and visually cross-checked on page 1.",

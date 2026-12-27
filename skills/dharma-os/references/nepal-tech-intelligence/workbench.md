@@ -68,7 +68,7 @@ There is no computed truth score. Passing does not prove that the source support
 
 ## Payment dataset and calculations
 
-`research-library.json` contains ten selected NRB series over five printed periods: 50 observations. The periods are not consecutive months. The original `statistical-observations.json` remains available for compatibility; eight of its ten observations overlap this expanded dataset, so there are 52 distinct measurements across both representations, not 60. Prefer the new dataset for these comparisons.
+The payment dataset includes 58 observations across seven periods, with four stock series extended to Kartik 2083. Eight overlap the legacy file, giving 60 distinct measurements. Section B of the newer publication has inconsistent period labels.
 
 Preserve the original NPR-million unit, stock/flow distinction, definitions and geography. Percentage change is `(later / earlier − 1) × 100`; comparisons require the same series, indicator, unit, definition, geography and time basis, ordered periods and a nonzero baseline. Values are descriptive, unadjusted and potentially revised. There is no automatic causal model, seasonal adjustment, local disaggregation or forecast. Ratios must use matching categories/periods; the QR ticket example shows the million-to-NPR conversion explicitly.
 

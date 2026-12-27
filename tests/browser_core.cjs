@@ -35,7 +35,7 @@ const draft=core.createStudy(data.templates[0],'My question','Nepal');
 result=core.validate(draft,data,date);assert.equal(result.structurally_valid,true);assert.ok(result.warnings.some(w=>w.includes('research plan')));
 assert.equal(core.safeURL('javascript:alert(1)'),false);assert.equal(core.safeURL('https://user:secret@example.com'),false);assert.equal(core.safeURL('https://www.nrb.org.np/'),true);
 assert.equal(core.validDate('2026-02-30'),false);assert.equal(core.validDate('2024-02-29'),true);
-assert.equal(data.observations.length,50);
+assert.equal(data.observations.length,58);
 const raw=JSON.parse(fs.readFileSync(path.join(__dirname,'../skills/dharma-os/references/nepal-tech-intelligence/research-library.json'),'utf8'));
 assert.deepEqual(data.observations,raw.observations);assert.deepEqual(data.studies,raw.studies);
 const originalClaims = [

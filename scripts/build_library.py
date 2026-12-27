@@ -102,6 +102,21 @@ def main():
                                      source_id=SOURCE, locator=f'Page 1, {row}, {bs}',
                                      checked_on=CHECKED, definition=definition,
                                      domain_ids=['D02', 'D49']))
+    # NRB Kartik 2083 page 1. The two calendars agree for stocks only.
+    update = 'NP-BIZ-NRB-PAYMENTS-KARTIK2083'
+    checked = '2026-12-27'
+    stock_rows = {'A4': (28418753, 28668243), 'A5': (5097, 5094),
+                  'A9': (30769444, 30892667), 'A10': (2606850, 2626415)}
+    for old in observations.copy():
+        row = old['locator'].split(', ')[1]
+        if old['period_order'] != 202609 or row not in stock_rows:
+            continue
+        for i, (bs, ad, order) in enumerate([('2083 Asoj', 'Mid-Oct 2026', 202610),
+                                             ('2083 Kartik', 'Mid-Nov 2026', 202611)]):
+            observations.append(dict(old, id=f"NRB-{old['series_id']}-{order}",
+                                     value=stock_rows[row][i], period_bs=bs, reference_period=ad,
+                                     period_order=order, source_id=update, checked_on=checked,
+                                     locator=f'Page 1, {row}, {bs}'))
     qr_change = (75581982 / 41087808 - 1) * 100
     amount_change = (167933 / 101239 - 1) * 100
     avg = 167933 * 1_000_000 / 75581982
@@ -140,10 +155,10 @@ def main():
               ['No site visit, local demand measurement, budget approval or buyer commitment.', 'IEMIS accessibility and public fields remain unresolved in the inherited source snapshot.'],
               ['Create a school-readiness study for a defined institution.', 'Attach official documents by page/clause and retain amendment versions.'])
     ]
-    data = dict(schema_version='1.0', release='0.4.0', checked_on=CHECKED,
+    data = dict(schema_version='1.0', release='0.7.0', checked_on=checked,
                 scope='Selected national payment evidence and authored desk studies/protocols; not nationwide completed research.',
                 observations=observations, studies=studies, templates=templates(),
-                provenance=dict(source_id=SOURCE, downloaded_sha256='0a3257c1b116ec42eb756600cc483b93afaa1951af54bb8d6372ff74e8cbbee1',
+                provenance=dict(stock_update=dict(source_id=update, rows=8, checked_on=checked), source_id=SOURCE, downloaded_sha256='0a3257c1b116ec42eb756600cc483b93afaa1951af54bb8d6372ff74e8cbbee1',
                                 extraction='Selected 10 series × 5 printed periods, manually transcribed and visually cross-checked on page 1.',
                                 review='Maintainer desk review; no independent academic peer-review claim.',
                                 omitted='Other NRB rows, other months, provincial/local payment statistics and private data.'))
@@ -164,18 +179,33 @@ def main():
             source['verification_date'] = CHECKED
             source['evidence'] = 'Selected ten series across five printed periods checked against the rendered one-page table on 2026-11-12; original periods, units and definitions retained.'
             source['extraction_status'] = '50 selected observations; not every row or a complete monthly series'
+    previous = next(r for r in registry if r['id'] == SOURCE)
+    fresh = {k: previous[k] for k in ('publisher','source_type','domain_ids','geographic_scope',
+                                     'language','authority','research_group','supported_evidence_levels')}
+    fresh.update(id=update, title='Payment Systems Indicators, Kartik 2083',
+                 url='https://www.nrb.org.np/contents/uploads/2026/12/Payment-Indicator-Katik.pdf',
+                 verification_date=checked, verification_method='NRB PDF table on page 1',
+                 verification_status='selected_stock_rows_checked',
+                 evidence='A4, A5, A9, A10 for Asoj and Kartik 2083.',
+                 limitations=['Section B English and Nepali periods conflict. Transaction flows excluded.',
+                              'National account counts do not identify unique customers.'],
+                 extraction_status='Eight national stock observations')
+    registry = [r for r in registry if r['id'] != update] + [fresh]
     dump(REF / 'source-registry.json', registry)
     coverage = research.read('coverage.json')
-    coverage['release'] = '0.4.0'
-    coverage['packaged']['statistical_observations'] = 52
-    coverage['workbench'] = dict(payment_observations=50, legacy_observations=10, overlapping_observations=8,
-                                 distinct_measurements=52, desk_studies=len(studies), protocols=len(data['templates']),
+    coverage['release'] = '0.7.0'
+    coverage['packaged'].update(source_records=len(registry), unique_source_urls=len({r['url'] for r in registry}))
+    coverage['packaged']['statistical_observations'] = 60
+    coverage['workbench'] = dict(payment_observations=len(observations), legacy_observations=10, overlapping_observations=8,
+                                 distinct_measurements=60, desk_studies=len(studies), protocols=len(data['templates']),
                                  domains_with_linked_desk_study=len({d for s in studies for d in s['domain_ids']}),
-                                 observation_source_check=CHECKED, independent_academic_peer_review=False)
+                                 observation_source_check=checked, independent_academic_peer_review=False)
     coverage['organization_assessment'] = dict(scale_profiles=6, organization_types=12, requirement_areas=16, status='AUTHORED_GUIDANCE_NOT_ORGANIZATION_AUDITS')
     coverage['sector_working_packs'] = dict(packs=4, decision_workflows=24, blank_csv_templates=16, status='AUTHORED_PLAYBOOKS_NOT_COMPLETED_AUDITS')
     dump(REF / 'coverage.json', coverage)
     provenance = json.loads((REPO / 'sources/provenance.json').read_text())
+    provenance['sources'] = [r for r in provenance['sources'] if r['id'] != update] + [
+        {k: fresh[k] for k in ('id','publisher','url','verification_date')}]
     provenance['workbench'] = data['provenance']
     for item in provenance['sources']:
         if item['id'] == SOURCE:

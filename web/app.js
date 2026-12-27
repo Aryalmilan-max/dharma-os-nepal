@@ -40,7 +40,7 @@ function study(id) {
   document.getElementById('study-json').onclick=()=>download(s.id+'.json',JSON.stringify(s,null,2),'application/json');
   document.getElementById('study-md').onclick=()=>download(s.id+'.md',C.markdown(s,D));
   document.getElementById('study-copy').onclick=()=>{
-    if (draft && !confirm('Replace the open study with this example? Unsaved changes will be lost.')) return;
+    if (draft && !window.dharmaConfirm('Replace the open study with this example? Unsaved changes will be lost.')) return;
     draft=JSON.parse(JSON.stringify(s));draft.id='my-study';draft.status='draft';location.hash='workspace';};document.getElementById('print').onclick=()=>window.print();
 }
 function methods() {
@@ -51,7 +51,7 @@ function reviewHTML(check) {return `<p class="${check.errors.length?'bad':'good'
 function workspace() {
   view.innerHTML=heading('Build a study you can review','Choose a protocol, add source-backed claims, inspect gaps, and export your work. Nothing is sent to a server. Nepali interface labels do not translate source material.')+`<section class="panel"><h3>1. Choose a starting point</h3><form id="new-study"><div class="form-grid"><label>Protocol<select id="template">${D.templates.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join('')}</select></label><label>Locality<input id="locality" value="Nepal" required maxlength="200"></label><label class="full">Research question<textarea id="question" required maxlength="2000" placeholder="One answerable question, a defined population and a period"></textarea></label></div><div class="actions"><button class="primary" type="submit">Create research plan</button><button id="load" type="button">Load saved draft</button><button id="forget" type="button">Forget saved draft</button><label class="file-label">Import JSON<input id="import" type="file" accept="application/json,.json"></label></div></form><p class="mini">Creating a plan or importing a study replaces the open draft. Save and Forget affect the saved browser copy. Keep private or identifiable participant information out of shareable artifacts.</p><p id="workspace-message" role="status"></p></section><div id="draft"></div>`;
   const replace = study => {
-    if (draft && !confirm('Replace the open study? Unsaved changes will be lost.')) return;
+    if (draft && !window.dharmaConfirm('Replace the open study? Unsaved changes will be lost.')) return;
     cancelImport();
     draft = study;
     renderDraft();
@@ -83,7 +83,7 @@ function workspace() {
   };
   document.getElementById('forget').onclick=()=>{
     try {
-      if (!confirm('Delete the saved browser copy of this study?')) return;
+      if (!window.dharmaConfirm('Delete the saved browser copy of this study?')) return;
       localStorage.removeItem(storeKey);
       message('Saved browser draft removed. The open draft and downloaded files are still available.');
     } catch(e) {
@@ -251,7 +251,7 @@ function bindClaimEditor(el, editIndex) {
       status.textContent = `Update dependent claims first: ${dependents.join(', ')}.`;
       return;
     }
-    if (!confirm('Remove this claim and its evidence? Any unfinished claim text will also be cleared.')) return;
+    if (!window.dharmaConfirm('Remove this claim and its evidence? Any unfinished claim text will also be cleared.')) return;
     syncDraft();
     draft = {...draft, claims: draft.claims.filter((_, position) => position !== index)};
     renderDraft();
@@ -263,9 +263,9 @@ function coverage(){const covered=D.domains.filter(d=>D.studies.some(s=>s.domain
 function missing(){view.innerHTML=heading('Record not found','This ID is not in the bundled snapshot. Return to Explore or inspect the coverage ledger.');}
 function discardPendingChanges() {
   const clear = document.getElementById('clear-claim');
-  if (document.querySelector('form[data-pending]')) return confirm('Discard unsaved assessment changes?');
+  if (document.querySelector('form[data-pending]')) return window.dharmaConfirm('Discard unsaved assessment changes?');
   return !(clear && !clear.hidden || document.getElementById('cancel-claim-edit'))
-    || confirm('Discard the unfinished claim?');
+    || window.dharmaConfirm('Discard the unfinished claim?');
 }
 function route(){
   const [page,id]=(location.hash.slice(1)||'explore').split('/');
@@ -294,7 +294,7 @@ function organizations() {
     const plan={status:'ASSESSMENT_PLAN_NOT_AN_AUDIT',country:'Nepal',scale:size.title,organization_type:type.title,critical_service:document.getElementById('org-critical').checked,sensitive_data:document.getElementById('org-sensitive').checked,sector_question:type.sector_question,context_questions:n.context_questions,requirements:n.modules.filter(m=>selected.has(m.id)).map(m=>({...m,assessment:'NOT_ASSESSED',evidence:[],owner:'TO_BE_ASSIGNED',priority:'TO_BE_JUSTIFIED',gap:'Current-state evidence required'})),required_outputs:n.required_outputs,limitations:n.limits};
     document.getElementById('org-plan').innerHTML=`<h3>${esc(size.title)} · ${esc(type.title)}</h3><p>${esc(type.sector_question)}</p><div class="notice">Assessment plan — ${plan.requirements.length} requirement areas. No requirement has been verified or prioritized yet.</div><div class="actions"><button id="org-review" class="primary">Review findings →</button><button id="org-export">Download assessment JSON</button></div><h3>Context to establish</h3>${list(n.context_questions)}<div class="grid">${plan.requirements.map(m=>`<article class="card"><span class="tag review">NOT ASSESSED</span><h3>${esc(m.title)}</h3><p>${esc(m.requirement)}</p><details><summary>Evidence, deliverable and acceptance</summary><p><b>Collect:</b> ${esc(m.evidence_to_collect)}</p><p><b>Produce:</b> ${esc(m.deliverable)}</p><p><b>Test:</b> ${esc(m.acceptance)}</p></details><a href="#domain/${m.domain_id}">Research branch →</a></article>`).join('')}</div><h3>Required outputs</h3>${list(n.required_outputs)}<h3>Limits</h3>${list(n.limits)}`;
     document.getElementById('org-review').onclick = () => {
-      if (window.activeAssessment && !confirm('Replace the current assessment? Unsaved findings will be lost.')) return;
+      if (window.activeAssessment && !window.dharmaConfirm('Replace the current assessment? Unsaved findings will be lost.')) return;
       window.activeAssessment = plan;
       location.hash = 'review';
     };

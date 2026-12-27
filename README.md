@@ -12,11 +12,13 @@ Dharma OS Nepal is an offline toolkit for researching technology in Nepal. Use i
 
 ## [Open the live research desk](https://aryalmilan-max.github.io/dharma-os-nepal/)
 
-[Download 0.6.0 for offline use](https://github.com/Aryalmilan-max/dharma-os-nepal/archive/refs/tags/v0.6.0.zip) · [First contributions](https://github.com/Aryalmilan-max/dharma-os-nepal/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+[Download 0.7.0 for offline use](https://github.com/Aryalmilan-max/dharma-os-nepal/archive/refs/tags/v0.7.0.zip) · [First contributions](https://github.com/Aryalmilan-max/dharma-os-nepal/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
 
 Open `index.html` at the top of the extracted ZIP. Search for **विद्यालय**, add a task to your brief and choose **Print or save PDF**. You can also search your own text files. The desk keeps files and selections in this tab until you leave.
 
-[Read the guide](docs/release-0.6.md) · [Report a concern](SECURITY.md)
+[नेपाली प्रयोग विधि](docs/guide-ne.md) · [Read the guide](docs/release-0.7.md) · [Report a concern](SECURITY.md)
+
+[![School task search and brief](docs/assets/desk.gif)](https://aryalmilan-max.github.io/dharma-os-nepal/)
 
 ## Review a school or start a study
 
@@ -28,7 +30,7 @@ For research, open **My study** and attach sources to each claim. You can keep c
 
 ## Find a working template
 
-Open `web/library.html` in the extracted folder. Search in English or use a Nepali term like **विद्यालय**, **मर्मत** or **खरिद**. Choose **Add to shortlist** on any task or source. Download the CSV before leaving the page. [What changed in 0.6.0](docs/release-0.6.md)
+Open `web/library.html` in the extracted folder. Search in English or use a Nepali term like **विद्यालय**, **मर्मत** or **खरिद**. Choose **Add to shortlist** on any task or source. Download the CSV before leaving the page. [What changed in 0.7.0](docs/release-0.7.md)
 
 Try searching for **repair intake** to get a [device handover checklist](skills/np-shop-repair-intake/SKILL.md) and a [blank CSV](skills/np-shop-repair-intake/assets/working-record.csv).
 

@@ -1,5 +1,5 @@
 // Only loaded in an isolated CI copy of the offline application.
-(() => {
+(async () => {
   const get = id => document.getElementById(id);
   function fill(id, value) {
     const input = get(id);
@@ -11,6 +11,12 @@
   }
   try {
     fill('question', 'How reliable is the classroom network?');
+    get('language').click();
+    await Promise.resolve();
+    check(get('new-study').textContent.includes('अध्ययन योजना बनाउनुहोस्'), 'Nepali form');
+    get('language').click();
+    await Promise.resolve();
+    check(get('question').value === 'How reliable is the classroom network?', 'Preserve question');
     get('new-study').requestSubmit();
     fill('claim-kind', 'hypothesis');
     fill('claim-text', 'Network reliability may vary by room.');

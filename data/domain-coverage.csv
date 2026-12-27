@@ -1,6 +1,6 @@
 domain_id,domain,topics,bundled_studies,observation_records,status
 D01,Taxonomy and knowledge architecture,10,0,0,RESEARCH_REQUIREMENTS_ONLY
-D02,Statistics and measurement,10,3,50,SELECTED_DESK_EVIDENCE
+D02,Statistics and measurement,10,3,58,SELECTED_DESK_EVIDENCE
 D03,Macroeconomy and business cycle,10,0,0,RESEARCH_REQUIREMENTS_ONLY
 D04,Population migration and inclusion,10,0,0,RESEARCH_REQUIREMENTS_ONLY
 D05,Federalism public institutions and policy,10,0,0,RESEARCH_REQUIREMENTS_ONLY
@@ -47,7 +47,7 @@ D45,Agriculture water forests and natural-resource technology,10,0,0,RESEARCH_RE
 D46,Tourism culture hospitality and creative technology,10,0,0,RESEARCH_REQUIREMENTS_ONLY
 D47,Industry construction and enterprise digitization,10,0,0,RESEARCH_REQUIREMENTS_ONLY
 D48,Energy utilities transport and logistics technology,10,0,0,RESEARCH_REQUIREMENTS_ONLY
-D49,Commerce fintech cooperatives and digital transactions,10,3,50,SELECTED_DESK_EVIDENCE
+D49,Commerce fintech cooperatives and digital transactions,10,3,58,SELECTED_DESK_EVIDENCE
 D50,Digital government identity and public service platforms,10,0,0,RESEARCH_REQUIREMENTS_ONLY
 D51,Internet markets affordability and consumer access,10,0,0,RESEARCH_REQUIREMENTS_ONLY
 D52,Digital literacy local languages and accessibility,10,0,0,RESEARCH_REQUIREMENTS_ONLY

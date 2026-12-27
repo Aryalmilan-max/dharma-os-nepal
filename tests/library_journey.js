@@ -1,11 +1,17 @@
 'use strict';
-(() => {
+(async () => {
   const get = id => document.getElementById(id);
   function change(id, value, event = 'input') {
     get(id).value = value;
     get(id).dispatchEvent(new Event(event));
   }
   function first() { return document.querySelector('#results input'); }
+  get('library-language').click();
+  await Promise.resolve();
+  if (get('reset').textContent !== 'सबै छनोट हटाउनुहोस्') throw Error('Nepali controls');
+  get('library-language').click();
+  await Promise.resolve();
+  if (get('reset').textContent !== 'Clear filters') throw Error('English controls');
   change('query', 'मर्मत intake');
   if (!get('results').textContent.includes('np-shop-repair-intake')) throw Error('Repair task missing');
   first().click();
