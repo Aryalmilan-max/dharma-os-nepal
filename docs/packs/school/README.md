@@ -3,6 +3,8 @@
 Nepal school/college technology assessment. Institution, funding and procurement stages need verification; equipment purchase is not proof of learning improvement.
 
 **Authored playbook and blank working templates. No organization has been assessed by generating this pack.**
+[Try a fictional school checklist and export a review](example.md) before entering real findings.
+
 
 ## Identify accountable roles
 
