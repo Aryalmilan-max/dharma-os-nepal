@@ -1,0 +1,21 @@
+name: Ollama integration
+on:
+  push:
+    branches: [qa/ollama-local-smoke]
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          docker run -d --name local -p 127.0.0.1:11434:11434 -e OLLAMA_NO_CLOUD=1 ollama/ollama
+          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:11434/
+          docker exec local ollama pull qwen2.5:0.5b
+          echo 'Our fictional school has one projector and frequent power cuts. Teachers have requested training.' > /tmp/note.txt
+          python3 scripts/local_brief.py /tmp/note.txt --model qwen2.5:0.5b | tee /tmp/result.txt
+          grep -q '?' /tmp/result.txt
