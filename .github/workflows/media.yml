@@ -1,0 +1,44 @@
+name: Build public demo media
+on:
+  push:
+    branches: [qa/desk-media-07]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-core python3-pil
+          mkdir /tmp/media
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+          import subprocess
+          html = Path('index.html').read_text()
+          frames = []
+          for i, action in enumerate(['', "document.querySelector('.examples button').click();", "document.querySelector('#rows button').click();", "document.getElementById('lang').click();"]):
+              with open('demo.js','a') as f:
+                  f.write(action + '\n')
+              Path('demo.html').write_text(html.replace('</body>', '<script defer src="demo.js"></script></body>'))
+              subprocess.run(['google-chrome','--headless','--hide-scrollbars','--disable-background-networking','--window-size=1280,940','--screenshot=/tmp/screen.png',Path('demo.html').resolve().as_uri()],check=True)
+              im = Image.open('/tmp/screen.png').convert('RGB')
+              frames.append(im.resize((960,705),Image.Resampling.LANCZOS))
+              if i==1:
+                  im.save('/tmp/media/desk.png', optimize=True)
+                  cover = Image.new('RGB',(1280,640),'#103d35')
+                  d=ImageDraw.Draw(cover)
+                  for y,sz,line,color in [(105,32,'DHARMA OS   /   NEPAL','#b1e5cd'),(208,68,'Research desk','white'),(315,31,'From a school visit to a','#eff9ef'),(362,31,'printable brief.','#eff9ef'),(504,23,'ENGLISH   +   NEPALI      •      OFFLINE','#b1e5cd')]:
+                      d.text((64,y),line,font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',sz),fill=color)
+                  cover.paste(im.crop((76,400,814,930)).resize((600,431)),(625,104))
+                  cover.save('/tmp/media/social-preview.png', optimize=True)
+          frames[0].save('/tmp/media/desk.gif',save_all=True,append_images=frames[1:],duration=[1800,2100,2400,2700],loop=0)
+          PY
+          git switch --orphan media/desk-07
+          cp /tmp/media/* .
+          git add desk.png desk.gif social-preview.png
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Render the public research desk in Chrome'
+          git push origin HEAD:refs/heads/media/desk-07
