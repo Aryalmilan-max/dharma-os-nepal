@@ -58,7 +58,14 @@ class PublicSkillTests(unittest.TestCase):
             self.assertFalse(path.is_symlink(), str(path))
             self.assertNotIn(path.suffix, {'.sqlite3', '.db', '.jsonl', '.pem', '.key'}, str(path))
             if path != Path(__file__).resolve():
-                text = path.read_text(encoding='utf-8')
+                raw = path.read_bytes()
+                if path.suffix.lower() in {'.png', '.gif'}:
+                    signature = b'\x89PNG\r\n\x1a\n' if path.suffix.lower() == '.png' else (b'GIF87a', b'GIF89a')
+                    self.assertTrue(raw.startswith(signature), str(path))
+                    # Keep byte-for-byte ASCII marker checks on binary metadata.
+                    text = raw.decode('latin-1')
+                else:
+                    text = raw.decode('utf-8')
                 # This exact official documentation URL contains a public /home/ section.
                 scanned = text.replace('https://kubernetes.io/docs/home/supported-doc-versions', '')
                 self.assertFalse('/Users/' in scanned, str(path))
