@@ -11,7 +11,17 @@ function reviewAssessment(){
   };
   const check=p=>A.validate(p,modules);
   const openPlan = plan => {
-    const result = check(plan);
+    let result = check(plan);
+    if (!result.valid && result.errors.every(error => error.includes('review date precedes'))) {
+      const outdated = plan.requirements.filter(item =>
+        ['MET', 'NOT_APPLICABLE'].includes(item.assessment)
+        && item.evidence?.some(record => record.checked_on > item.reviewed_on));
+      const titles = outdated.map(item => item.title).join(', ');
+      if (!confirm('Evidence was checked after review for ' + titles +
+          '. Open these findings as NOT_ASSESSED for a fresh review? The original file will be preserved.')) return;
+      for (const item of outdated) item.assessment = 'NOT_ASSESSED';
+      result = check(plan);
+    }
     if (!result.valid) throw Error(result.errors.join(' '));
     if (window.activeAssessment && !confirm('Replace the open assessment? Unsaved changes will be lost.')) return;
     cancelImport();

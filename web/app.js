@@ -293,7 +293,11 @@ function organizations() {
     if(document.getElementById('org-sensitive').checked) ['security','governance'].forEach(id=>selected.add(id));
     const plan={status:'ASSESSMENT_PLAN_NOT_AN_AUDIT',country:'Nepal',scale:size.title,organization_type:type.title,critical_service:document.getElementById('org-critical').checked,sensitive_data:document.getElementById('org-sensitive').checked,sector_question:type.sector_question,context_questions:n.context_questions,requirements:n.modules.filter(m=>selected.has(m.id)).map(m=>({...m,assessment:'NOT_ASSESSED',evidence:[],owner:'TO_BE_ASSIGNED',priority:'TO_BE_JUSTIFIED',gap:'Current-state evidence required'})),required_outputs:n.required_outputs,limitations:n.limits};
     document.getElementById('org-plan').innerHTML=`<h3>${esc(size.title)} · ${esc(type.title)}</h3><p>${esc(type.sector_question)}</p><div class="notice">Assessment plan — ${plan.requirements.length} requirement areas. No requirement has been verified or prioritized yet.</div><div class="actions"><button id="org-review" class="primary">Review findings →</button><button id="org-export">Download assessment JSON</button></div><h3>Context to establish</h3>${list(n.context_questions)}<div class="grid">${plan.requirements.map(m=>`<article class="card"><span class="tag review">NOT ASSESSED</span><h3>${esc(m.title)}</h3><p>${esc(m.requirement)}</p><details><summary>Evidence, deliverable and acceptance</summary><p><b>Collect:</b> ${esc(m.evidence_to_collect)}</p><p><b>Produce:</b> ${esc(m.deliverable)}</p><p><b>Test:</b> ${esc(m.acceptance)}</p></details><a href="#domain/${m.domain_id}">Research branch →</a></article>`).join('')}</div><h3>Required outputs</h3>${list(n.required_outputs)}<h3>Limits</h3>${list(n.limits)}`;
-    document.getElementById('org-review').onclick=()=>{window.activeAssessment=plan;location.hash='review';};
+    document.getElementById('org-review').onclick = () => {
+      if (window.activeAssessment && !confirm('Replace the current assessment? Unsaved findings will be lost.')) return;
+      window.activeAssessment = plan;
+      location.hash = 'review';
+    };
     document.getElementById('org-export').onclick=()=>download('organization-assessment.json',JSON.stringify(plan,null,2),'application/json');
   };
 }

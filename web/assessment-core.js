@@ -35,7 +35,7 @@
         for(const f of ['reference','locator','finding']) if(!nonempty(e[f])) errors.push(ep+': '+f+' required');
         if(!dateOK(e.checked_on,today)) errors.push(ep+': valid non-future AD checked_on required');
         else if((new Date(today)-new Date(e.checked_on))/86400000>90)warnings.push(ep+': evidence check older than 90 days; assess freshness for this use');
-        if(e.url){try{const u=new URL(e.url);if(!['http:','https:'].includes(u.protocol)||!u.hostname||u.username||u.password)throw Error();}catch{errors.push(ep+': only HTTP(S) source URLs without credentials are allowed');}}
+        if(e.url){try{if(typeof e.url !== 'string') throw Error();const u=new URL(e.url);if(!['http:','https:'].includes(u.protocol)||!u.hostname||u.username||u.password)throw Error();}catch{errors.push(ep+': only HTTP(S) source URLs without credentials are allowed');}}
       });
       if(['GAP','PARTIAL','MET'].includes(m.assessment)&&!es.length) errors.push(p+': observed assessment needs evidence; otherwise retain NOT_ASSESSED');
       if(m.assessment!=='NOT_ASSESSED'&&!nonempty(m.rationale)) errors.push(p+': assessment rationale required');

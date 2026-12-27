@@ -30,8 +30,12 @@ def library():
 def safe_url(value):
     if not isinstance(value, str):
         return False
-    parsed = urlparse(value)
-    return parsed.scheme in ('https', 'http') and bool(parsed.hostname) and not parsed.username
+    try:
+        parsed = urlparse(value)
+        return (parsed.scheme in ('https', 'http') and bool(parsed.hostname)
+                and not parsed.username and not parsed.password)
+    except ValueError:
+        return False
 
 
 def search(query, kind='all', limit=30):
