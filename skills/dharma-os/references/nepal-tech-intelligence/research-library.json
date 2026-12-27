@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "release": "0.4.0",
-  "checked_on": "2026-11-12",
+  "release": "0.7.0",
+  "checked_on": "2026-12-27",
   "scope": "Selected national payment evidence and authored desk studies/protocols; not nationwide completed research.",
   "observations": [
     {
@@ -1003,6 +1003,166 @@
         "D02",
         "D49"
       ]
+    },
+    {
+      "id": "NRB-wallet-accounts-202610",
+      "series_id": "wallet-accounts",
+      "indicator": "Wallet accounts",
+      "value": 28418753,
+      "unit": "number",
+      "period_type": "stock",
+      "reference_period": "Mid-Oct 2026",
+      "period_bs": "2083 Asoj",
+      "period_order": 202610,
+      "geography": "Nepal national",
+      "source_id": "NP-BIZ-NRB-PAYMENTS-KARTIK2083",
+      "locator": "Page 1, A4, 2083 Asoj",
+      "checked_on": "2026-12-27",
+      "definition": "Wallet access counts reported by NRB; not unique persons or active customers.",
+      "domain_ids": [
+        "D02",
+        "D49"
+      ]
+    },
+    {
+      "id": "NRB-wallet-accounts-202611",
+      "series_id": "wallet-accounts",
+      "indicator": "Wallet accounts",
+      "value": 28668243,
+      "unit": "number",
+      "period_type": "stock",
+      "reference_period": "Mid-Nov 2026",
+      "period_bs": "2083 Kartik",
+      "period_order": 202611,
+      "geography": "Nepal national",
+      "source_id": "NP-BIZ-NRB-PAYMENTS-KARTIK2083",
+      "locator": "Page 1, A4, 2083 Kartik",
+      "checked_on": "2026-12-27",
+      "definition": "Wallet access counts reported by NRB; not unique persons or active customers.",
+      "domain_ids": [
+        "D02",
+        "D49"
+      ]
+    },
+    {
+      "id": "NRB-mobile-banking-202610",
+      "series_id": "mobile-banking",
+      "indicator": "Mobile banking access",
+      "value": 30769444,
+      "unit": "number",
+      "period_type": "stock",
+      "reference_period": "Mid-Oct 2026",
+      "period_bs": "2083 Asoj",
+      "period_order": 202610,
+      "geography": "Nepal national",
+      "source_id": "NP-BIZ-NRB-PAYMENTS-KARTIK2083",
+      "locator": "Page 1, A9, 2083 Asoj",
+      "checked_on": "2026-12-27",
+      "definition": "Mobile banking access counts; not unique persons or active customers.",
+      "domain_ids": [
+        "D02",
+        "D49"
+      ]
+    },
+    {
+      "id": "NRB-mobile-banking-202611",
+      "series_id": "mobile-banking",
+      "indicator": "Mobile banking access",
+      "value": 30892667,
+      "unit": "number",
+      "period_type": "stock",
+      "reference_period": "Mid-Nov 2026",
+      "period_bs": "2083 Kartik",
+      "period_order": 202611,
+      "geography": "Nepal national",
+      "source_id": "NP-BIZ-NRB-PAYMENTS-KARTIK2083",
+      "locator": "Page 1, A9, 2083 Kartik",
+      "checked_on": "2026-12-27",
+      "definition": "Mobile banking access counts; not unique persons or active customers.",
+      "domain_ids": [
+        "D02",
+        "D49"
+      ]
+    },
+    {
+      "id": "NRB-internet-banking-202610",
+      "series_id": "internet-banking",
+      "indicator": "Internet banking access",
+      "value": 2606850,
+      "unit": "number",
+      "period_type": "stock",
+      "reference_period": "Mid-Oct 2026",
+      "period_bs": "2083 Asoj",
+      "period_order": 202610,
+      "geography": "Nepal national",
+      "source_id": "NP-BIZ-NRB-PAYMENTS-KARTIK2083",
+      "locator": "Page 1, A10, 2083 Asoj",
+      "checked_on": "2026-12-27",
+      "definition": "Internet banking access counts; not unique persons.",
+      "domain_ids": [
+        "D02",
+        "D49"
+      ]
+    },
+    {
+      "id": "NRB-internet-banking-202611",
+      "series_id": "internet-banking",
+      "indicator": "Internet banking access",
+      "value": 2626415,
+      "unit": "number",
+      "period_type": "stock",
+      "reference_period": "Mid-Nov 2026",
+      "period_bs": "2083 Kartik",
+      "period_order": 202611,
+      "geography": "Nepal national",
+      "source_id": "NP-BIZ-NRB-PAYMENTS-KARTIK2083",
+      "locator": "Page 1, A10, 2083 Kartik",
+      "checked_on": "2026-12-27",
+      "definition": "Internet banking access counts; not unique persons.",
+      "domain_ids": [
+        "D02",
+        "D49"
+      ]
+    },
+    {
+      "id": "NRB-atm-machines-202610",
+      "series_id": "atm-machines",
+      "indicator": "ATM machines",
+      "value": 5097,
+      "unit": "number",
+      "period_type": "stock",
+      "reference_period": "Mid-Oct 2026",
+      "period_bs": "2083 Asoj",
+      "period_order": 202610,
+      "geography": "Nepal national",
+      "source_id": "NP-BIZ-NRB-PAYMENTS-KARTIK2083",
+      "locator": "Page 1, A5, 2083 Asoj",
+      "checked_on": "2026-12-27",
+      "definition": "ATM terminals at the reference point; no availability or utilization measure.",
+      "domain_ids": [
+        "D02",
+        "D49"
+      ]
+    },
+    {
+      "id": "NRB-atm-machines-202611",
+      "series_id": "atm-machines",
+      "indicator": "ATM machines",
+      "value": 5094,
+      "unit": "number",
+      "period_type": "stock",
+      "reference_period": "Mid-Nov 2026",
+      "period_bs": "2083 Kartik",
+      "period_order": 202611,
+      "geography": "Nepal national",
+      "source_id": "NP-BIZ-NRB-PAYMENTS-KARTIK2083",
+      "locator": "Page 1, A5, 2083 Kartik",
+      "checked_on": "2026-12-27",
+      "definition": "ATM terminals at the reference point; no availability or utilization measure.",
+      "domain_ids": [
+        "D02",
+        "D49"
+      ]
     }
   ],
   "studies": [
@@ -1500,6 +1660,11 @@
     }
   ],
   "provenance": {
+    "stock_update": {
+      "source_id": "NP-BIZ-NRB-PAYMENTS-KARTIK2083",
+      "rows": 8,
+      "checked_on": "2026-12-27"
+    },
     "source_id": "NP-BIZ-NRB-PAYMENTS-BHADRA2083",
     "downloaded_sha256": "0a3257c1b116ec42eb756600cc483b93afaa1951af54bb8d6372ff74e8cbbee1",
     "extraction": "Selected 10 series × 5 printed periods, manually transcribed and visually cross-checked on page 1.",

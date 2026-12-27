@@ -103,12 +103,13 @@ class EvidenceWorkbenchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 r.compare(a, b)
 
-    def test_csv_has_fifty_traceable_unique_records_and_sample_overlap(self):
+    def test_csv_has_updated_traceable_unique_records_and_sample_overlap(self):
         rows = list(csv.DictReader(io.StringIO(r.dataset_csv())))
-        self.assertEqual(len(rows), 50)
-        self.assertEqual(len({row['id'] for row in rows}), 50)
+        self.assertEqual(len(rows), 58)
+        self.assertEqual(len({row['id'] for row in rows}), 58)
         self.assertTrue(all(row['locator'] and row['source_id'] and row['definition'] for row in rows))
-        self.assertEqual(len({row['period_order'] for row in rows}), 5)
+        self.assertEqual(len({row['period_order'] for row in rows}), 7)
+        self.assertEqual(r.compare('NRB-atm-machines-202610', 'NRB-atm-machines-202611')['absolute_change'], -3)
         # All eight overlapping old sample values must retain the exact original number/unit.
         old = r.read('statistical-observations.json')['observations']
         current = {(o['value'], o['unit']) for o in r.library()['observations'] if o['period_order'] == 202609}

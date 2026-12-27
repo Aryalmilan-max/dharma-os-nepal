@@ -4736,5 +4736,39 @@
     "date_evidence_status": "Displayed BS date read; URL path date only when literal; no calendar conversion.",
     "geography_role": "reported_article_event_or_scope",
     "research_group": "media"
+  },
+  {
+    "publisher": "Nepal Rastra Bank, Payment Systems Department",
+    "source_type": "official_statistical_publication",
+    "domain_ids": [
+      "digital-payments",
+      "statistics",
+      "e-commerce"
+    ],
+    "geographic_scope": {
+      "country": "Nepal",
+      "level": "national",
+      "local_level_detail": "No province or municipality breakdown in this one-page publication"
+    },
+    "language": [
+      "en"
+    ],
+    "authority": "primary official publisher",
+    "research_group": "business",
+    "supported_evidence_levels": [
+      "national"
+    ],
+    "id": "NP-BIZ-NRB-PAYMENTS-KARTIK2083",
+    "title": "Payment Systems Indicators, Kartik 2083",
+    "url": "https://www.nrb.org.np/contents/uploads/2026/12/Payment-Indicator-Katik.pdf",
+    "verification_date": "2026-12-27",
+    "verification_method": "NRB PDF table on page 1",
+    "verification_status": "selected_stock_rows_checked",
+    "evidence": "A4, A5, A9, A10 for Asoj and Kartik 2083.",
+    "limitations": [
+      "Section B English and Nepali periods conflict. Transaction flows excluded.",
+      "National account counts do not identify unique customers."
+    ],
+    "extraction_status": "Eight national stock observations"
   }
 ]

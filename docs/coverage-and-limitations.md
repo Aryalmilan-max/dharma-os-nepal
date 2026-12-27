@@ -4,9 +4,10 @@ The public package supplies a taxonomy, research methods, source annotations, se
 
 ## Packaged resources
 
-The research-workbench subset contains 60 domains, 600 core research topics, 164 finer engineering prompts, 30 methods, 119 source records representing 117 distinct URLs, 52 distinct statistical measurements and 37 checked publisher records. Most source checks are dated 2026-11-11; the selected NRB publication was rechecked on 2026-11-12. Some source routes failed, were search-index-only, or require further review; see each record.
+The research-workbench subset contains 60 domains, 600 core research topics, 164 finer engineering prompts, 30 methods, 120 source records representing 118 distinct URLs, 60 distinct statistical measurements and 37 checked publisher records. Most source checks are dated 2026-11-11; the selected NRB publication was rechecked on 2026-11-12. Some source routes failed, were search-index-only, or require further review; see each record.
 
-The new payment CSV contains 50 observations (ten selected series across five printed periods). Eight overlap the legacy ten-observation file; two legacy observations are additional. Do not add 50 and 10 and claim 60 distinct measurements. These are national payment figures from one publication, not a Nepal-wide sector dataset or a complete monthly time series.
+The payment CSV contains 58 observations. Eight overlap the original sample, leaving 60 distinct measurements across the two files. The [Kartik publication](https://www.nrb.org.np/contents/uploads/2026/12/Payment-Indicator-Katik.pdf) adds wallet accounts, ATM terminals, mobile banking access and internet banking access for Asoj and Kartik 2083. The English and Nepali periods in section B disagree, so the newer transaction flows are excluded. The older QR study remains a Bhadra comparison.
+
 
 Four maintainer desk studies link selected evidence to seven domains. No independent academic peer review, field survey or customer outcome is claimed. Three studies analyse the payment publication; the classroom study audits inherited source annotations and explicitly does not revalidate every linked document. A linked study does not establish full research coverage of a domain. `data/domain-coverage.csv` marks every other branch as research requirements only.
 

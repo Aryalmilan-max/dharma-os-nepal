@@ -77,7 +77,7 @@
     $('query').focus();
   };
   $('clearList').onclick = () => {
-    if (!window.confirm('Remove all selected tasks and sources from this shortlist?')) return;
+    if (!window.dharmaConfirm('Remove all selected tasks and sources from this shortlist?')) return;
     selected.clear();
     $('selectedOnly').checked = false;
     render();
