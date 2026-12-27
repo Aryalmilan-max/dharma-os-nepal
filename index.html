@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Search Nepal ICT studies, public sources and practical checklists in English or Nepali. Prepare a printable brief in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dharma OS Nepal · Research desk</title>
+<link rel="stylesheet" href="web/desk.css">
+<script defer src="web/catalog.js"></script>
+<script defer src="web/library-catalog.js"></script>
+<script defer src="web/library-core.js"></script>
+<script defer src="web/desk.js"></script>
+</head>
+<body>
+<header><a href="index.html" class="brand"><b>ध</b> Dharma OS Nepal</a>
+<nav><a href="web/index.html" data-ne="अध्ययन कक्ष">Workbench</a><a href="web/library.html" data-ne="पुस्तकालय">Library</a><button id="lang">नेपाली</button></nav></header>
+<main>
+<section class="intro">
+<small data-ne="अनुसन्धान कक्ष  /  ०.६.०">RESEARCH DESK &nbsp; / &nbsp; 0.6.0</small>
+<h1 data-ne="के खोज्दै हुनुहुन्छ?">What are you working on?</h1>
+<div class="search"><input id="q" type="search" aria-label="Search" placeholder="Search studies, tasks and sources"><select id="kind" aria-label="Collection"></select></div>
+<div class="examples"><span data-ne="उदाहरण">Try</span><button>विद्यालय</button><button>QR</button><button>मर्मत</button><button>procurement</button></div>
+</section>
+<div class="layout">
+<section class="results"><h2 id="count" role="status">Loading…</h2><div id="rows"></div><button id="more" data-ne="थप हेर्नुहोस्">Show more</button></section>
+<aside>
+<h2 data-ne="मेरो प्रतिवेदन">My brief</h2>
+<p id="empty" data-ne="प्रतिवेदनमा राख्न खोजीबाट सामग्री थप्नुहोस्।">Add results to collect references for your report.</p>
+<ol id="picked"></ol>
+<label for="notes" data-ne="टिपोट">Notes</label><textarea id="notes" rows="4"></textarea>
+<p id="printed"></p>
+<button class="primary" id="print" data-ne="प्रिन्ट वा PDF मा राख्नुहोस्">Print or save PDF</button>
+<p data-ne="यो पेज बन्द गर्दा छनोट र टिपोट मेटिन्छन्।">Print before leaving. This tab holds your selections and notes.</p>
+<div class="files"><h2 data-ne="आफ्ना फाइल खोज्नुहोस्">Search your files</h2>
+<p data-ne="TXT, MD वा CSV मात्र। जम्मा २ MB सम्म। फाइल यही ट्याबमा रहन्छ।">TXT, MD or CSV up to 2 MB total. Files stay in this tab.</p>
+<label for="files" class="upload" data-ne="फाइल छान्नुहोस्">Choose files</label><input type="file" id="files" multiple accept=".txt,.md,.csv">
+<p id="message" role="status"></p><button id="forget" hidden data-ne="फाइल हटाउनुहोस्">Remove files</button></div>
+</aside></div></main>
+<footer><span data-ne="स्रोत उल्लेख गर्नुअघि मूल प्रकाशन जाँच्नुहोस्।">Check the original publication before citing a source.</span>
+<a href="https://github.com/Aryalmilan-max/dharma-os-nepal/releases/latest" data-ne="अफलाइन संस्करण">Download for offline use</a></footer>
+</body></html>

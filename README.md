@@ -10,7 +10,13 @@ Dharma OS Nepal is an offline toolkit for researching technology in Nepal. Use i
 
 विद्यालयमा स्मार्ट बोर्ड राख्ने योजना छ? कक्षाकोठामा बिजुली कति भरपर्दो छ, शिक्षकलाई तालिम कसले दिने र मर्मतको जिम्मा कसले लिने भन्ने कुरा टिपेर सुरु गर्नुहोस्।
 
-## Try it in your browser
+## Try the research desk
+
+Open `index.html` at the top of the extracted ZIP. Search for **विद्यालय**, add a task to your brief and choose **Print or save PDF**. You can also search your own text files. The desk keeps files and selections in this tab until you leave.
+
+[Read the guide](docs/release-0.6.md) · [Report a concern](SECURITY.md)
+
+## Review a school or start a study
 
 1. [Download the ZIP](https://github.com/Aryalmilan-max/dharma-os-nepal/archive/refs/heads/main.zip), extract it and open `web/index.html`. You can work offline without an account or API key.
 2. Open **Organizations**, choose a school and make a plan. In **Assessment review**, record what you checked, who will follow up and when. [See the school guide](docs/packs/school/README.md).
@@ -20,7 +26,7 @@ For research, open **My study** and attach sources to each claim. You can keep c
 
 ## Find a working template
 
-Open `web/library.html` in the extracted folder. Search in English or use a Nepali term like **विद्यालय**, **मर्मत** or **खरिद**. Choose **Add to shortlist** on any task or source. Download the CSV before leaving the page. [What changed in 0.5.0](docs/release-0.5.md)
+Open `web/library.html` in the extracted folder. Search in English or use a Nepali term like **विद्यालय**, **मर्मत** or **खरिद**. Choose **Add to shortlist** on any task or source. Download the CSV before leaving the page. [What changed in 0.6.0](docs/release-0.6.md)
 
 Try searching for **repair intake** to get a [device handover checklist](skills/np-shop-repair-intake/SKILL.md) and a [blank CSV](skills/np-shop-repair-intake/assets/working-record.csv).
 

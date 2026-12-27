@@ -19,13 +19,19 @@ class WorkbenchBrowserTests(unittest.TestCase):
     def test_library(self):
         self.run_browser('library.html', 'library_journey.js')
 
+    def test_desk(self):
+        self.run_browser('desk.html', 'desk_journey.js')
+
     def run_browser(self, page, journey):
         chrome = shutil.which('google-chrome')
         self.assertIsNotNone(chrome, 'Chrome is required for the browser integration suite')
         root = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as temp:
-            site = Path(temp) / 'site'
+            site = Path(temp) / 'web'
             shutil.copytree(root / 'web', site)
+            if page == 'desk.html':
+                site = Path(temp)
+                shutil.copyfile(root / 'index.html', site / page)
             index = site / page
             html = index.read_text().replace('</body>', '<script defer src="journey.js"></script></body>')
             index.write_text(html)
@@ -37,7 +43,7 @@ class WorkbenchBrowserTests(unittest.TestCase):
                 try:
                     result = subprocess.run([
                         chrome, '--headless', '--disable-background-networking',
-                        '--user-data-dir=' + str(Path(temp) / 'profile'), '--dump-dom',
+                        '--user-data-dir=' + str(Path(temp) / 'profile'), '--virtual-time-budget=5000', '--dump-dom',
                         f'http://127.0.0.1:{server.server_port}/{page}#workspace'
                     ], capture_output=True, text=True, timeout=45, check=True)
                 finally:
