@@ -1,0 +1,36 @@
+name: Package Dharma OS Nepal 0.7.0
+on:
+  push:
+    branches: [qa/package-v0.7.0]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: aaf83498f2fc796b418c10a2aa72409eb6aa0ffb
+          persist-credentials: false
+      - name: Verify and publish the tested release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "aaf83498f2fc796b418c10a2aa72409eb6aa0ffb"
+          git archive --format=zip --prefix=Dharma-OS-Nepal-v0.7.0/ -o Dharma-OS-Nepal-v0.7.0.zip HEAD
+          unzip -tq Dharma-OS-Nepal-v0.7.0.zip
+          sha256sum Dharma-OS-Nepal-v0.7.0.zip > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          cat > /tmp/notes.md <<'NOTES'
+          [Open the research desk](https://aryalmilan-max.github.io/dharma-os-nepal/) · [नेपाली प्रयोग विधि](https://github.com/Aryalmilan-max/dharma-os-nepal/blob/v0.7.0/docs/guide-ne.md)
+
+          Download **Dharma-OS-Nepal-v0.7.0.zip** below, extract it and open index.html. SHA256SUMS applies to this named ZIP.
+
+          - Switch the workbench and library controls to Nepali. Source publications, technical records and some detailed messages remain in their original language.
+          - Review eight new national banking observations for Asoj and Kartik 2083. The newer transaction flows are excluded because the printed dates disagree.
+          - See the [Ollama test](https://github.com/Aryalmilan-max/dharma-os-nepal/actions/runs/52095193608) with a fictional school note on a Linux runner.
+
+          ![Research desk walkthrough](https://raw.githubusercontent.com/Aryalmilan-max/dharma-os-nepal/v0.7.0/docs/assets/desk.gif)
+          NOTES
+          gh release create v0.7.0 Dharma-OS-Nepal-v0.7.0.zip SHA256SUMS --target aaf83498f2fc796b418c10a2aa72409eb6aa0ffb --title "Dharma OS Nepal 0.7.0 — नेपालीमा अध्ययन र स्रोत खोजी" --notes-file /tmp/notes.md --latest
+          gh release view v0.7.0 --json url,assets,tagName
