@@ -20,7 +20,9 @@ For research, open **My study** and attach sources to each claim. You can keep c
 
 ## Find a working template
 
-Open `web/library.html` in the extracted folder. Try searching for **repair intake** to get a [device handover checklist](skills/np-shop-repair-intake/SKILL.md) and a [blank CSV](skills/np-shop-repair-intake/assets/working-record.csv).
+Open `web/library.html` in the extracted folder. Search in English or use a Nepali term like **विद्यालय**, **मर्मत** or **खरिद**. Choose **Add to shortlist** on any task or source. Download the CSV before leaving the page. [What changed in 0.5.0](docs/release-0.5.md)
+
+Try searching for **repair intake** to get a [device handover checklist](skills/np-shop-repair-intake/SKILL.md) and a [blank CSV](skills/np-shop-repair-intake/assets/working-record.csv).
 
 Browse the [task catalog](docs/task-skills.md) or start with a guide for a [repair shop](docs/packs/tech-shop/README.md), [bank](docs/packs/commercial-bank/README.md) or [research project](docs/packs/researcher/README.md). To use a task with an agent, copy its entire folder, including the CSV. [Setup and source notes](docs/reference-library.md)
 
@@ -31,6 +33,7 @@ With Python 3.10 or later, run these commands from a terminal. The scripts use t
 ```bash
 git clone https://github.com/Aryalmilan-max/dharma-os-nepal.git
 cd dharma-os-nepal
+python3 scripts/library.py skills मर्मत --family shop
 python3 skills/dharma-os/scripts/nepal.py find smartboard
 python3 skills/dharma-os/scripts/nepal.py brief --domain D39 --locality "Banganga Municipality"
 python3 skills/dharma-os/scripts/research.py search स्मार्टबोर्ड

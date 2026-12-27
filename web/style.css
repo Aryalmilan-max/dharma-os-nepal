@@ -10,3 +10,9 @@ button:disabled {opacity:.55;cursor:not-allowed}
 #claim-status:not(:empty), #workspace-message:not(:empty), #assessment-message:not(:empty) {
   padding:12px;background:var(--light);border-left:3px solid var(--green);
 }
+
+.shortlist {flex-wrap:wrap;gap:.75rem;margin-block:1rem}
+.shortlist label, #results label {display:flex;align-items:center;gap:.5rem;cursor:pointer}
+.shortlist input, #results input {width:1.2rem;height:1.2rem;margin:0;accent-color:var(--green)}
+#results {display:grid;gap:1rem;overflow-wrap:anywhere}
+#results .hero-note {min-width:0}

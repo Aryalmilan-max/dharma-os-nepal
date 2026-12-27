@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite this software when using its research workflows. Cite underlying data publishers separately."
 type: software
+version: "0.5.0"
+date-released: 2026-12-27
 title: "Dharma OS Nepal"
 authors:
   - family-names: Aryal
