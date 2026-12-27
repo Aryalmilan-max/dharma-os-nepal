@@ -69,3 +69,11 @@ class TaskLibraryTests(unittest.TestCase):
         self.assertEqual(library.search(self.skills, 'repair intake', family='shop')[0]['id'], 'np-shop-repair-intake')
 
 if __name__ == '__main__': unittest.main()
+
+class SearchAliasTests(unittest.TestCase):
+    def test_nepali_queries(self):
+        rows = [{'name': 'repair intake', 'family': 'shop'}, {'name': 'school'}]
+        self.assertEqual(library.search(rows, 'मर्मत intake', family='shop'), rows[:1])
+        self.assertEqual(library.search(rows, 'विद्यालय'), rows[1:])
+        self.assertEqual(library.search(rows, 'विद्यालय', family='shop'), [])
+        self.assertEqual(library.search([{'name': 'मर्मत'}], 'मर्मत'), [{'name': 'मर्मत'}])

@@ -17,3 +17,16 @@ assert.equal(paginate(sources, 999999).records.length, sources.length % 25);
 assert.throws(() => paginate(sources, -1));
 assert.throws(() => paginate(sources, 1, 1000));
 console.log('Library filtering, collection separation and pagination passed');
+
+const {index, shortlistCSV} = require('../web/library-core.js');
+const lookup = index(skills);
+assert.equal(lookup('मर्मत intake', {family:'shop'})[0].id, 'np-shop-repair-intake');
+assert.deepEqual(lookup('विद्यालय'), lookup('school'));
+assert.ok(lookup('विद्यालय').length);
+assert.equal(lookup('विद्यालय', {family:'shop'}).every(x => x.family === 'shop'), true);
+const csv = shortlistCSV([skills[0], {id:'a', label:'=SUM(1,2)', url:'https://example.org', publisher:'A "quote"', verification_state:'UNKNOWN'}]);
+assert.ok(csv.startsWith('\uFEFF'));
+assert.ok(csv.includes(skills[0].path));
+assert.ok(csv.includes("'=SUM(1,2)"));
+assert.ok(csv.includes('"A ""quote"""'));
+assert.ok(csv.includes('"UNKNOWN"'));

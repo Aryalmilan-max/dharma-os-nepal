@@ -4,14 +4,47 @@ import argparse
 import json
 from pathlib import Path
 import zipfile
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 
+ALIASES = {
+    "विद्यालय": "school",
+    "स्कुल": "school",
+    "स्कूल": "school",
+    "शिक्षक": "teacher",
+    "मर्मत": "repair",
+    "पसल": "shop",
+    "बैंक": "bank",
+    "बैङ्क": "bank",
+    "खरिद": "procurement",
+    "टेन्डर": "tender",
+    "बोलपत्र": "bid",
+    "अनुसन्धान": "research",
+    "भुक्तानी": "payment",
+    "गोपनीयता": "privacy",
+    "सुरक्षा": "security",
+    "नेटवर्क": "network",
+    "ब्याकअप": "backup",
+    "तालिम": "training",
+    "कम्प्युटर": "computer"
+}
+
+
 def search(rows, query='', **filters):
-    words = query.casefold().split()
-    return [r for r in rows if all(w in json.dumps(r, ensure_ascii=False).casefold() for w in words)
-            and all(not value or (value in r.get(key, []) if isinstance(r.get(key), list) else r.get(key) == value)
-                    for key, value in filters.items())]
+    words = unicodedata.normalize('NFC', query).casefold().split()
+    matches = []
+    for row in rows:
+        if any(value and (value not in row[key] if isinstance(row.get(key), list)
+                          else row.get(key) != value) for key, value in filters.items()):
+            continue
+        if words:
+            text = unicodedata.normalize('NFC', json.dumps(row, ensure_ascii=False)).casefold()
+            if not all(w in text or ALIASES.get(w, w) in text for w in words):
+                continue
+        matches.append(row)
+    return matches
+
 
 def export_skill(skill_id, output):
     known = {s['id'] for s in json.loads((ROOT / 'catalog/skills.json').read_text())['skills']}

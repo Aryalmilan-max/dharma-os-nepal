@@ -4,6 +4,14 @@
   const core = window.DharmaLibraryCore;
   const $ = id => document.getElementById(id);
   let page = 0;
+  const selected = new Set();
+  const search = {skills: core.index(data.skills), sources: core.index(data.sources)};
+  function selectionStatus() {
+    $('selection').textContent = selected.size
+      ? selected.size + ' selected across both collections. Download before leaving this page.'
+      : 'Select tasks and sources to download one list. Selections last until you leave this page.';
+    $('exportList').disabled = $('clearList').disabled = !selected.size;
+  }
   function element(tag, text) { const node = document.createElement(tag); node.textContent = text; return node; }
   function options(id, values, caption) {
     const select = $(id); select.replaceChildren();
@@ -20,8 +28,10 @@
   }
   function render() {
     const skills = $('mode').value === 'skills';
-    const filtered = core.filter(skills ? data.skills : data.sources, $('query').value,
+    let filtered = search[$('mode').value]($('query').value,
       skills ? {family: $('filter').value} : {kind: $('filter').value, topics: $('topic').value, publisher: $('publisher').value});
+    if ($('selectedOnly').checked) filtered = filtered.filter(item => selected.has(item));
+    selectionStatus();
     const result = core.paginate(filtered, page); page = result.page;
     $('status').textContent = `${result.total.toLocaleString()} matches · showing at most 25 at a time`;
     $('page').textContent = `Page ${page + 1} of ${result.pages}`;
@@ -33,6 +43,21 @@
       link.href = skills ? '../' + item.path : item.url;
       if (!skills) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
       heading.append(link); card.append(heading);
+      const label = element('label', '');
+      const check = element('input', '');
+      check.type = 'checkbox';
+      check.checked = selected.has(item);
+      check.setAttribute('aria-label', 'Select ' + link.textContent);
+      check.addEventListener('change', () => {
+        if (check.checked) selected.add(item);
+        else selected.delete(item);
+        if ($('selectedOnly').checked) {
+          render();
+          $('selectedOnly').focus();
+        } else selectionStatus();
+      });
+      label.append(check, ' Add to shortlist');
+      card.append(label);
       if (skills) {
         card.append(element('p', `${item.family} · ${item.id}`), element('p', item.trigger), element('p', `Acceptance: ${item.acceptance}`));
         const template = element('a', 'Open blank working record (CSV)'); template.href = `../skills/${item.id}/assets/working-record.csv`; card.append(template);
@@ -44,9 +69,31 @@
     });
     if (!result.total) container.append(element('p', 'No matches. Try fewer words or clear a filter.'));
   }
-  $('counts').textContent = 'Search for a task such as repair intake to find instructions and a blank CSV. Choose Reference URLs to look up a publication.';
+  $('counts').textContent = 'Search for a task such as मर्मत or repair intake to find instructions and a blank CSV. Choose Reference URLs to look up a publication.';
+  $('reset').onclick = () => {
+    $('query').value = '';
+    $('selectedOnly').checked = false;
+    reset();
+    $('query').focus();
+  };
+  $('clearList').onclick = () => {
+    if (!window.confirm('Remove all selected tasks and sources from this shortlist?')) return;
+    selected.clear();
+    $('selectedOnly').checked = false;
+    render();
+  };
+  $('exportList').onclick = () => {
+    const file = new Blob([core.shortlistCSV(selected.values())], {type: 'text/csv;charset=utf-8'});
+    const link = element('a', '');
+    link.href = URL.createObjectURL(file);
+    link.download = 'dharma-shortlist.csv';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  };
   $('mode').addEventListener('change', reset);
-  ['query', 'filter', 'topic', 'publisher'].forEach(id => $(id).addEventListener('input', () => { page = 0; render(); }));
+  ['query', 'filter', 'topic', 'publisher', 'selectedOnly'].forEach(id => $(id).addEventListener('input', () => { page = 0; render(); }));
   $('previous').addEventListener('click', () => { page -= 1; render(); });
   $('next').addEventListener('click', () => { page += 1; render(); });
   reset();
