@@ -19,6 +19,9 @@ class WorkbenchBrowserTests(unittest.TestCase):
     def test_library(self):
         self.run_browser('library.html', 'library_journey.js')
 
+    def test_desk(self):
+        self.run_browser('desk.html', 'desk_journey.js')
+
     def run_browser(self, page, journey):
         chrome = shutil.which('google-chrome')
         self.assertIsNotNone(chrome, 'Chrome is required for the browser integration suite')
@@ -26,6 +29,9 @@ class WorkbenchBrowserTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             site = Path(temp) / 'site'
             shutil.copytree(root / 'web', site)
+            if page == 'desk.html':
+                site = Path(temp)
+                shutil.copyfile(root / 'index.html', site / page)
             index = site / page
             html = index.read_text().replace('</body>', '<script defer src="journey.js"></script></body>')
             index.write_text(html)
