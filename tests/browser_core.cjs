@@ -38,4 +38,18 @@ assert.equal(core.validDate('2026-02-30'),false);assert.equal(core.validDate('20
 assert.equal(data.observations.length,50);
 const raw=JSON.parse(fs.readFileSync(path.join(__dirname,'../skills/dharma-os/references/nepal-tech-intelligence/research-library.json'),'utf8'));
 assert.deepEqual(data.observations,raw.observations);assert.deepEqual(data.studies,raw.studies);
+const originalClaims = [
+  {id:'C1', text:'First observation'},
+  {id:'C3', text:'Interpretation', basis:['C1']},
+  {id:'C4', text:'Different observation'}
+];
+assert.equal(core.nextClaimId(originalClaims), 'C2');
+const updatedClaim = {id:'C1', text:'Revised observation', evidence:[{source_id:'source-a'}, {source_id:'source-b'}]};
+const editedClaims = core.upsertClaim(originalClaims, updatedClaim, 0);
+assert.equal(originalClaims[0].text, 'First observation');
+assert.deepEqual(editedClaims[0], updatedClaim);
+assert.deepEqual(editedClaims[1].basis, ['C1']);
+assert.deepEqual(core.claimDependents(editedClaims, 0), ['C3']);
+assert.deepEqual(core.claimDependents(editedClaims, 2), []);
+assert.deepEqual(core.upsertClaim(editedClaims, {id:'C2'}, null).map(claim=>claim.id), ['C1','C3','C4','C2']);
 console.log('Browser core: valid studies, authoring, malformed input, geography, source safety, dates, circular basis and catalog consistency passed.');

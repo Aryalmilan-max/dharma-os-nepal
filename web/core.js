@@ -90,6 +90,21 @@
     lines.push('## Structural review','','Errors: '+check.errors.length,'',...check.errors.map(x=>'- ERROR: '+x),...check.warnings.map(x=>'- REVIEW: '+x),'','Checks structure, not truth, representativeness, legal compliance or peer review. Human review is required.','');
     return lines.join('\n');
   }
-  const api={safeURL,validDate,validate,createStudy,markdown};
+  function nextClaimId(claims) {
+    const ids = new Set(claims.map(claim => claim.id));
+    let number = 1;
+    while (ids.has('C' + number)) number++;
+    return 'C' + number;
+  }
+  function upsertClaim(claims, claim, editIndex) {
+    if (editIndex === null) return [...claims, claim];
+    return claims.map((entry, index) => index === editIndex ? claim : entry);
+  }
+  function claimDependents(claims, index) {
+    const id = claims[index].id;
+    return claims.filter((claim, position) => position !== index && Array.isArray(claim.basis) && claim.basis.includes(id))
+      .map(claim => claim.id);
+  }
+  const api={safeURL,validDate,validate,createStudy,markdown,nextClaimId,upsertClaim,claimDependents};
   if(typeof module !== 'undefined' && module.exports) module.exports=api; else root.DharmaCore=api;
 })(typeof window === 'undefined' ? globalThis : window);

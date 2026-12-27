@@ -85,15 +85,131 @@ function workspace() {
 }
 function message(t){document.getElementById('workspace-message').textContent=t;}
 function syncDraft(){if(!draft)return;draft.reference_period=document.getElementById('draft-period').value.trim();draft.geography.level=document.getElementById('draft-level').value;const code=document.getElementById('draft-code').value.trim();if(code)draft.geography.code_source_url=code;else delete draft.geography.code_source_url;}
-function renderDraft(){const el=document.getElementById('draft');if(!draft){el.innerHTML='<p class="empty">No study open. Choose a protocol above or open a worked study.</p>';return;}
-  el.innerHTML=`<section class="panel"><h3>2. Establish the scope</h3><h4>${esc(draft.title)}</h4><div class="form-grid"><label>Reference period<input id="draft-period" value="${esc(draft.reference_period)}" required></label><label>Geographic level<select id="draft-level">${['national','province','district','municipality','ward','institution'].map(l=>`<option ${l===draft.geography.level?'selected':''}>${l}</option>`).join('')}</select></label><label class="full">Owning source for local identity/boundary (optional for national study)<input id="draft-code" type="url" value="${esc(draft.geography.code_source_url||'')}" placeholder="https://…"></label></div><p class="mini">${esc(draft.geography.name)} · ${esc(draft.domain_ids.join(', '))}</p><details><summary>Protocol and questions</summary>${list(draft.protocol)}${list(draft.questions)}</details></section><section class="panel"><h3>3. Record one claim at a time</h3><form id="claim-form"><div class="form-grid"><label>Claim kind<select id="claim-kind"><option value="fact">Fact — requires evidence</option><option value="inference">Inference — requires basis</option><option value="hypothesis">Hypothesis — untested</option><option value="recommendation">Recommendation — requires basis</option></select></label><label>Claim ID<input id="claim-id" required pattern="[A-Za-z0-9_-]+" value="C${draft.claims.length+1}"></label><label class="full">Claim text<textarea id="claim-text" required></textarea></label><label>Source record<select id="claim-source"><option value="">No source selected</option>${D.sources.map(s=>`<option value="${esc(s.id)}">${esc(s.id+' · '+s.title)}</option>`).join('')}</select></label><label>Evidence relation<select id="claim-relation"><option value="supports">Supports</option><option value="contradicts">Contradicts</option><option value="context">Context only</option></select></label><label>Page / table / clause<input id="claim-locator" placeholder="Page 1, B13, 2083 Bhadra"></label><label>Date checked (AD)<input id="claim-checked" type="date" value="${new Date().toISOString().slice(0,10)}"></label><label>Evidence reference period<input id="claim-period" placeholder="Period printed in source"></label><label>Evidence geography<input id="claim-geo" value="${esc(draft.geography.name)}"></label><label>Basis claim IDs (comma separated)<input id="claim-basis" placeholder="C1, C2"></label><label>Limitations<input id="claim-limits" required placeholder="What does this evidence not establish?"></label></div><div class="actions"><button type="submit">Add claim</button></div><p class="mini">Use the JSON export to attach multiple sources to a claim or register a new source through a contribution. No source entry is automatically proof of a claim.</p></form><ul class="claims">${draft.claims.map((c,i)=>`<li><span class="tag">${esc(c.id)} · ${esc(c.kind)}</span><button class="remove" data-remove="${i}">Remove</button><p>${esc(c.text)}</p></li>`).join('')}</ul></section><section class="panel"><h3>4. Review and export</h3><div class="actions"><button id="check">Check evidence structure</button><button id="save">Save in this browser</button><button id="export-json">Export JSON</button><button id="export-md">Export Markdown</button></div><div id="review" aria-live="polite">${reviewHTML(C.validate(draft,D))}</div><p class="mini">Download JSON for a portable backup. Browser storage can be cleared and is not encrypted. Files are never uploaded by this interface.</p></section>`;
+function renderDraft(editIndex = null){const el=document.getElementById('draft');if(!draft){el.innerHTML='<p class="empty">No study open. Choose a protocol above or open a worked study.</p>';return;}
+  el.innerHTML=`<section class="panel"><h3>2. Establish the scope</h3><h4>${esc(draft.title)}</h4><div class="form-grid"><label>Reference period<input id="draft-period" value="${esc(draft.reference_period)}" required></label><label>Geographic level<select id="draft-level">${['national','province','district','municipality','ward','institution'].map(l=>`<option ${l===draft.geography.level?'selected':''}>${l}</option>`).join('')}</select></label><label class="full">Owning source for local identity/boundary (optional for national study)<input id="draft-code" type="url" value="${esc(draft.geography.code_source_url||'')}" placeholder="https://…"></label></div><p class="mini">${esc(draft.geography.name)} · ${esc(draft.domain_ids.join(', '))}</p><details><summary>Protocol and questions</summary>${list(draft.protocol)}${list(draft.questions)}</details></section><section class="panel">${claimEditor(editIndex)}</section><section class="panel"><h3>4. Review and export</h3><div class="actions"><button id="check">Check evidence structure</button><button id="save" ${editIndex === null ? '' : 'disabled'}>Save in this browser</button><button id="export-json" ${editIndex === null ? '' : 'disabled'}>Export JSON</button><button id="export-md" ${editIndex === null ? '' : 'disabled'}>Export Markdown</button></div>${editIndex === null ? '' : '<p class="mini">Update or cancel the claim edit before saving or exporting.</p>'}<div id="review" aria-live="polite">${reviewHTML(C.validate(draft,D))}</div><p class="mini">Download JSON for a portable backup. Browser storage can be cleared and is not encrypted. Files are never uploaded by this interface.</p></section>`;
   el.querySelectorAll('#draft-period,#draft-level,#draft-code').forEach(x=>x.oninput=()=>syncDraft());
-  document.getElementById('claim-form').onsubmit=e=>{e.preventDefault();syncDraft();const value=id=>document.getElementById(id).value.trim();const c={id:value('claim-id'),text:value('claim-text'),kind:value('claim-kind'),limitations:value('claim-limits')};const basis=value('claim-basis').split(',').map(x=>x.trim()).filter(Boolean);if(basis.length)c.basis=basis;if(value('claim-source'))c.evidence=[{source_id:value('claim-source'),locator:value('claim-locator'),checked_on:value('claim-checked'),reference_period:value('claim-period'),geography:value('claim-geo'),relation:value('claim-relation')}];const candidate={...draft,claims:[...draft.claims,c]},check=C.validate(candidate,D);if(check.errors.length){document.getElementById('review').innerHTML=reviewHTML(check);document.getElementById('review').scrollIntoView({block:'center'});return;}draft=candidate;renderDraft();};
-  el.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{syncDraft();draft.claims.splice(Number(b.dataset.remove),1);renderDraft();});
+  bindClaimEditor(el, editIndex);
   document.getElementById('check').onclick=()=>{syncDraft();document.getElementById('review').innerHTML=reviewHTML(C.validate(draft,D));};
   document.getElementById('save').onclick=()=>{syncDraft();try{const check=C.validate(draft,D);if(check.errors.length)throw Error('Fix structural errors before saving.');localStorage.setItem(storeKey,JSON.stringify(draft));message('Draft saved in this browser. Export JSON for a portable backup.');}catch(e){message(e.message);}};
   document.getElementById('export-json').onclick=()=>{syncDraft();download('dharma-study.json',JSON.stringify(draft,null,2),'application/json');};
   document.getElementById('export-md').onclick=()=>{syncDraft();const check=C.validate(draft,D);if(check.errors.length){document.getElementById('review').innerHTML=reviewHTML(check);return;}download('dharma-study.md',C.markdown(draft,D));};
+}
+function claimEditor(editIndex) {
+  const claim = draft.claims[editIndex];
+  const kinds = [
+    ['fact', 'Fact — requires evidence'], ['inference', 'Inference — requires basis'],
+    ['hypothesis', 'Hypothesis — untested'], ['recommendation', 'Recommendation — requires basis']
+  ];
+  return `<h3>3. Record and revise claims</h3>
+    <form id="claim-form">
+      <div class="form-grid">
+        <label>Claim kind<select id="claim-kind">${kinds.map(([value, label]) =>
+          `<option value="${value}" ${value === claim?.kind ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+        <label>Claim ID<input id="claim-id" required ${claim ? 'readonly' : 'pattern="[A-Za-z0-9_-]+"'}
+          value="${esc(claim?.id ?? C.nextClaimId(draft.claims))}"></label>
+        <label class="full">Claim text<textarea id="claim-text" required>${esc(claim?.text)}</textarea></label>
+        <label>Basis claim IDs (comma separated)<input id="claim-basis" placeholder="C1, C2"
+          value="${esc(Array.isArray(claim?.basis) ? claim.basis.join(', ') : '')}"></label>
+        <label>Limitations<input id="claim-limits" ${claim ? '' : 'required'} placeholder="What does the evidence leave unresolved?"
+          value="${esc(claim?.limitations)}"></label>
+      </div>
+      <div id="claim-evidence"><h4>Evidence</h4>${(claim?.evidence?.length ? claim.evidence : [{}]).map(evidenceFields).join('')}</div>
+      <div class="actions">
+        <button id="add-evidence" type="button">Add evidence source</button>
+        <button type="submit">${claim ? 'Update claim' : 'Add claim'}</button>
+        ${claim ? '<button id="cancel-claim-edit" type="button">Cancel edit</button>' : ''}
+      </div>
+      <p id="claim-status" role="status"></p>
+    </form>
+    <ul class="claims">${draft.claims.map((item, index) => `<li>
+      <span class="tag">${esc(item.id)} · ${esc(item.kind)}</span>
+      <button type="button" data-edit-claim="${index}" ${claim ? 'disabled' : ''} aria-label="Edit claim ${esc(item.id)}">Edit</button>
+      <button type="button" data-remove-claim="${index}" ${claim ? 'disabled' : ''} aria-label="Remove claim ${esc(item.id)}">Remove</button>
+      <p>${esc(item.text)}</p></li>`).join('')}</ul>`;
+}
+function evidenceFields(evidence = {}) {
+  const relations = [['supports', 'Supports'], ['contradicts', 'Contradicts'], ['context', 'Context only']];
+  return `<fieldset class="form-grid claim-evidence" data-evidence>
+    <legend>Evidence source</legend>
+    <label>Source record<select name="source_id"><option value="">Select a source</option>${D.sources.map(source =>
+      `<option value="${esc(source.id)}" ${source.id === evidence.source_id ? 'selected' : ''}>${esc(source.id + ' · ' + source.title)}</option>`).join('')}</select></label>
+    <label>Relation<select name="relation">${relations.map(([value, label]) =>
+      `<option value="${value}" ${value === evidence.relation ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+    <label>Page / table / clause<input name="locator" value="${esc(evidence.locator)}"></label>
+    <label>Date checked (AD)<input name="checked_on" type="date" value="${esc(evidence.checked_on ?? new Date().toISOString().slice(0,10))}"></label>
+    <label>Evidence reference period<input name="reference_period" value="${esc(evidence.reference_period)}"></label>
+    <label>Evidence geography<input name="geography" value="${esc(evidence.geography ?? draft.geography.name)}"></label>
+    <div><button type="button" data-remove-evidence>Remove evidence row</button></div>
+  </fieldset>`;
+}
+function bindClaimEditor(el, editIndex) {
+  const form = document.getElementById('claim-form');
+  const status = document.getElementById('claim-status');
+  const fields = document.getElementById('claim-evidence');
+  const addEvidence = document.getElementById('add-evidence');
+  addEvidence.onclick = () => {
+    fields.insertAdjacentHTML('beforeend', evidenceFields());
+    fields.lastElementChild.querySelector('select').focus();
+  };
+  fields.onclick = event => {
+    const button = event.target.closest('[data-remove-evidence]');
+    if (!button) return;
+    button.closest('[data-evidence]').remove();
+    addEvidence.focus();
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    syncDraft();
+    const value = id => document.getElementById(id).value.trim();
+    const evidence = [...fields.querySelectorAll('[data-evidence]')].map(row =>
+      Object.fromEntries([...row.querySelectorAll('[name]')].map(input => [input.name, input.value.trim()])))
+      .filter(row => row.source_id || row.locator || row.reference_period);
+    const basis = value('claim-basis').split(',').map(id => id.trim()).filter(Boolean);
+    const claim = {
+      ...draft.claims[editIndex],
+      id: draft.claims[editIndex]?.id ?? value('claim-id'),
+      text: value('claim-text'),
+      kind: value('claim-kind'),
+      limitations: value('claim-limits'),
+      basis,
+      evidence
+    };
+    const candidate = {...draft, claims: C.upsertClaim(draft.claims, claim, editIndex)};
+    const check = C.validate(candidate, D);
+    if (check.errors.length) {
+      document.getElementById('review').innerHTML = reviewHTML(check);
+      status.textContent = check.errors[0];
+      return;
+    }
+    draft = candidate;
+    renderDraft();
+    document.getElementById('claim-status').textContent = editIndex === null ? 'Claim added.' : 'Claim updated.';
+    document.getElementById('claim-text').focus();
+  };
+  const cancel = document.getElementById('cancel-claim-edit');
+  if (cancel) cancel.onclick = () => {
+    syncDraft();
+    renderDraft();
+    el.querySelector(`[data-edit-claim="${editIndex}"]`).focus();
+  };
+  el.querySelectorAll('[data-edit-claim]').forEach(button => button.onclick = () => {
+    syncDraft();
+    renderDraft(Number(button.dataset.editClaim));
+    document.getElementById('claim-text').focus();
+  });
+  el.querySelectorAll('[data-remove-claim]').forEach(button => button.onclick = () => {
+    const index = Number(button.dataset.removeClaim);
+    const dependents = C.claimDependents(draft.claims, index);
+    if (dependents.length) {
+      status.textContent = `Update dependent claims first: ${dependents.join(', ')}.`;
+      return;
+    }
+    syncDraft();
+    draft = {...draft, claims: draft.claims.filter((_, position) => position !== index)};
+    renderDraft();
+    document.getElementById('claim-status').textContent = 'Claim removed.';
+    document.getElementById('claim-text').focus();
+  });
 }
 function coverage(){const covered=D.domains.filter(d=>D.studies.some(s=>s.domain_ids.includes(d.id))).length;view.innerHTML=heading('Coverage you can audit','Breadth and completed evidence are separate. This workspace makes the remaining work visible rather than treating a taxonomy as a completed thesis.')+`<div class="grid"><article class="card"><span class="numeric">${D.observations.length}</span><h3>selected payment observations</h3><p>Ten national series × five printed periods from one NRB publication. They overlap the original ten-observation sample; do not add the counts together.</p></article><article class="card"><span class="numeric">${D.studies.length}</span><h3>maintainer desk studies</h3><p>${covered} domains have a linked study. A link establishes selected relevance, not complete domain coverage.</p></article><article class="card"><span class="numeric">${D.templates.length}</span><h3>research protocols</h3><p>Practical starting points for students, businesses, tenders, schools, engineering and media checks.</p></article></div><div class="notice warn">No continuous media monitor, verified directory of every municipal website, national field survey or full engineering certification is supplied. See individual source dates and review states.</div><div class="actions"><a href="../data/domain-coverage.csv" download>Download domain coverage CSV</a><a href="../docs/coverage-and-limitations.md">Read limitations</a></div><div class="table-wrap"><table><thead><tr><th>Domain</th><th>Topics</th><th>Linked studies</th><th>Research state</th></tr></thead><tbody>${D.domains.map(d=>{const n=D.studies.filter(s=>s.domain_ids.includes(d.id)).length;return `<tr><td><a href="#domain/${d.id}">${esc(d.id+' · '+d.name)}</a></td><td>${d.leaves.length}</td><td>${n}</td><td>${n?'Selected desk evidence':'Research requirements only'}</td></tr>`;}).join('')}</tbody></table></div>`;}
 function missing(){view.innerHTML=heading('Record not found','This ID is not in the bundled snapshot. Return to Explore or inspect the coverage ledger.');}

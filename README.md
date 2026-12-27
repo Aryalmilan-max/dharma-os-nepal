@@ -30,7 +30,7 @@ Download this repository using GitHub's **Code → Download ZIP**, extract it, a
 - **Evidence:** inspect 50 selected payment observations and annotated source records; download CSV or a source citation.
 - **Worked studies:** follow four desk studies from facts through calculations, interpretation and limitations.
 - **Methods:** choose among 30 analytical methods with evidence requirements and common mistakes.
-- **My study:** choose a protocol, add claims and citations, check the evidence structure, and export JSON or Markdown. Import a JSON backup, or save, load, and remove a draft in the current browser.
+- **My study:** choose a protocol, edit claims and attach multiple supporting or contradictory sources, check the evidence structure, and export JSON or Markdown. Import a JSON backup, or save, load, and remove a draft in the current browser.
 - **Coverage:** see which branches have selected studies and which still contain only research requirements.
 - **Organizations:** build requirements for solo operators, micro/small businesses, growing organizations, large enterprises and major public institutions. Combine 12 organization types with critical-service and sensitive-data flags; export an assessment with evidence needs, deliverables and acceptance checks.
 - **Assessment review:** open a generated plan, record findings/evidence, assign owners and action dates, review acceptance, and export Markdown or printable HTML. Save/load a local draft or download JSON; use **Forget saved copy** to remove the browser's saved assessment.
